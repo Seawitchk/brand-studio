@@ -71,7 +71,7 @@ cards = [
  ("guide","guide","Varumärkesguide","Färger, loggor, typografi, röst och ton, och regler för hur allt används.","9 färger, skarp och pastell · 3 typsnitt","Blue Flame, de tre faserna, mönsterprincipen och öppna frågor."),
  ("karaktarer","char","Karaktärer","Bläckfisken och Sjöhäxan: märke, lägen, uttryck och delar för dockanimation.","1 karaktär · 3 lägen","Ny figur där Sjöhäxan och bläckfisken slås ihop är på skissbordet. Janna skannar in delarna."),
  ("tillgangar","asset","Tillgångar","Alla loggor och bilder med format och användning.",f"{len(logos)} loggor · 3 väntar","Häxhattsloggan, badgen och handskisserna väntar på uppladdning."),
- ("mallar","tmpl","Mallar","Grundmall plus accent: bokinlaga, fotobok, omslag, kortlekar, vykort, inläggskort och coachingblad.","14 mallar · 4 klara","Varje mall är ett eget litet projekt med varianter och storlekar."),
+ ("mallar","tmpl","Mallar","Grundmall plus accent: bokinlaga, fotobok, omslag, kortlekar, vykort, inläggskort och coachingblad.","18 mallar · 4 klara","Varje mall är ett eget litet projekt med varianter och storlekar."),
  ("filmer","film","Filmer","PR-filmen om processen och antagningen: animerad version och manus.","1 film · 64 s","Animerad förhandsvisning finns. Inspelad version med röst kommer."),
  ("nedladdningar","down","Nedladdningar","Färdiga filer i rätt format: SVG, färgkoder och tokens.",f"{len(logos)+len(icons)*2+2} filer","Loggor, ikoner, tokens.css och tokens.json."),
 ]
@@ -133,6 +133,25 @@ OM_HTML=f'''{iframe("Cover",300)}
 '''
 ANT_HTML=f'''{iframe("Antagning",560)}<div class="text">{guide.get("Antagningen","")}</div>
 '''
+SOME={
+ "substack":[("Delningsbild","1200 × 630 px",1200,630,(0,0,0,0),"Rubrik i mitten, läsbar i liten storlek."),("Mejlbanner","1100 × 220 px",1100,220,(0,0,0,0),"Ordbilden centrerad."),("Publikationslogga","256 × 256 px",256,256,(0,0,0,0),"Märket, transparent bakgrund."),("Ordbild","1344 × 256 px",1344,256,(0,0,0,0),"Namnet ska gå att läsa när det krymps."),("Omslagsbild","600 × 600 px",600,600,(0,0,0,0),"Mönsterbrickan med accentfärg.")],
+ "linkedin":[("Inlägg stående","1080 × 1350 px",1080,1350,(0,0,0,0),"Bästa formatet i flödet."),("Inlägg kvadrat","1080 × 1080 px",1080,1080,(0,0,0,0),""),("Profilbanner","1584 × 396 px",1584,396,(0,0,0,500),"Profilbilden täcker nedre vänstra delen. Ingen logga i bannern."),("Profilbild","400 × 400 px",400,400,(0,0,0,0),"Märket eller porträtt.")],
+ "tiktok":[("Film","1080 × 1920 px",1080,1920,(160,420,0,140),"Håll text borta från toppen, botten och högerkanten där knapparna ligger."),("Omslagsbild","1080 × 1920 px",1080,1920,(160,420,0,140),"Titeln mitt i bild."),("Profilbild","200 × 200 px",200,200,(0,0,0,0),"Märket.")],
+ "instagram":[("Inlägg stående","1080 × 1350 px",1080,1350,(0,0,0,0),"Standard i flödet."),("Inlägg kvadrat","1080 × 1080 px",1080,1080,(0,0,0,0),""),("Story och reel","1080 × 1920 px",1080,1920,(310,310,0,0),"Ingen text eller logga i översta och nedersta 310 px."),("Profilbild","320 × 320 px",320,320,(0,0,0,0),"Beskärs till en cirkel. Märket.")],
+}
+def frame(W,H,safe):
+    t,b,l,r=safe; m=W/14
+    sc=150/max(W,H); w,h=W*sc,H*sc
+    z=""
+    if t: z+=f'<rect x="0" y="0" width="{w:.1f}" height="{t*sc:.1f}" fill="#B24B2B" fill-opacity=".25"/>'
+    if b: z+=f'<rect x="0" y="{h-b*sc:.1f}" width="{w:.1f}" height="{b*sc:.1f}" fill="#B24B2B" fill-opacity=".25"/>'
+    if r: z+=f'<rect x="{w-r*sc:.1f}" y="0" width="{r*sc:.1f}" height="{h:.1f}" fill="#B24B2B" fill-opacity=".25"/>'
+    if l: z+=f'<rect x="0" y="{h-l*sc*0.6:.1f}" width="{l*sc:.1f}" height="{l*sc*0.6:.1f}" fill="#B24B2B" fill-opacity=".25"/>'
+    cols="".join(f'<line x1="{m*sc+i*(w-2*m*sc)/6:.1f}" x2="{m*sc+i*(w-2*m*sc)/6:.1f}" y1="{m*sc:.1f}" y2="{h-m*sc:.1f}" stroke="#94A78E" stroke-width=".6"/>' for i in range(7))
+    return f'<svg viewBox="-2 -2 {w+4:.1f} {h+4:.1f}" width="{w+4:.0f}" height="{h+4:.0f}"><rect width="{w:.1f}" height="{h:.1f}" fill="#EFEADD"/>{z}{cols}<rect width="{w:.1f}" height="{h:.1f}" fill="none" stroke="#17313E"/></svg>'
+def some_html(k):
+    return '<h2>Format</h2><div class="someg">'+"".join(f'<figure class="somef">{frame(W,H,sf)}<figcaption><strong>{n}</strong><code>{d}</code><small>{t}</small></figcaption></figure>' for n,d,W,H,sf,t in SOME[k])+'</div><p class="dampad" style="font-size:14px">Kopparfärgade zoner täcks av appens knappar och text. Måtten kontrollerades i december 2026 och plattformarna ändrar dem ibland.</p>'
+SOME_HTML='<h2>Kanaler</h2><div class="cards">'+"".join(f'<a class="card" href="#m-{k}"><h3>{n}</h3><p>{d}</p><div class="cfoot"><strong>{len(SOME[k])} format</strong>{ic("arrow","arr")}</div></a>' for k,n,d in [("substack","Substack","Basen för det långa skrivandet."),("linkedin","LinkedIn","Ledare och näringsliv."),("tiktok","TikTok","Korta filmer."),("instagram","Instagram","Bild och reels.")])+'</div><div class="text"><h3>Gemensamt för alla kanaler</h3><ul><li>Profilbilden bär märket. Loggan läggs inte i omslagsbilder eller banners, eftersom de beskärs olika i mobil och dator.</li><li>Samma 6-spaltsgrid som i trycket, med marginaler på en fjortondel av bredden.</li><li>Accentfärg efter imprint: salvia för Förlagsbyrån, stålblå för Mystical Travels och isblå för Healing.</li><li>Facebook är aktivt bortvalt.</li></ul></div>'
 MT=[
  ("scorecard","Scorecard","live","Gemensam mall för alla projekt: verkets själ i sju frågor.",["Svenska och engelska","Word, A4"],["Alla projekt och imprints"],SC_HTML),
  ("layoutgrid","Layoutgrid","pagar","Grid, satsytor och marginaler för tryck och inlägg. Grunden som alla andra mallar står på.",["A4 omslag och inlaga","A5 flygblad","A3 affisch","A4 liggande","Inlägg 4:5","Story 9:16"],["Alla mallar"],LAY_HTML),
@@ -141,7 +160,11 @@ MT=[
  ("bokomslag","Bokomslag","plan","Fram, rygg och bak. Accentfärg och textur per bok, förlagets namn på samma plats.",["Framsida","Rygg (bredd efter sidantal)","Baksida med baksidestext"],["Sotare!","Stockholms Erotiska Själ","Vaktmästarna","Kay Coquette"],""),
  ("fotobok","Fotobok","plan","Bild i centrum: helsida, bild med bildtext och uppslag.",["Helsidesbild","Bild + bildtext","Uppslag"],["Mystical Stockholm","Sotare!"],""),
  ("vykort","Vykort","plan","A6 med bild eller mönster på framsidan och skrivyta på baksidan.",["A6, 148 × 105 mm","Stående och liggande"],["Mystical Stockholm","Mystical Flemingsberg"],""),
- ("inlaggskort","Reel- och inläggskort","plan","Kort för Substack, LinkedIn och Instagram. Loggan ligger inte i omslagsbilder.",["Inlägg 4:5","Story och reel 9:16","Substack-omslag"],["Alla imprints"],""),
+ ("social-media","Social media","pagar","Mallar per kanal: Substack, LinkedIn, TikTok och Instagram. Facebook är aktivt bortvalt.",["Substack","LinkedIn","TikTok","Instagram"],["Alla imprints"],SOME_HTML),
+ ("substack","Substack","plan","Basen för det långa skrivandet. Seawitch och Mystical Travels.",[f"{a}: {b}" for a,b,*_ in SOME["substack"]],["Mystical Travels","Förlagsbyrån"],some_html("substack")),
+ ("linkedin","LinkedIn","plan","Spridning mot ledare och näringsliv. Förlagsbyråns tjänster.",[f"{a}: {b}" for a,b,*_ in SOME["linkedin"]],["Förlagsbyrån: Bokcoaching","Spökskrivare"],some_html("linkedin")),
+ ("tiktok","TikTok","plan","Korta filmer: processen, skrivandet och Stockholms mystik.",[f"{a}: {b}" for a,b,*_ in SOME["tiktok"]],["Mystical Stockholm","Mystical Flemingsberg"],some_html("tiktok")),
+ ("instagram","Instagram","plan","Bild och reels. Mönstret och färgerna bär profilen.",[f"{a}: {b}" for a,b,*_ in SOME["instagram"]],["Alla imprints"],some_html("instagram")),
  ("coachingblad","Coachingblad","plan","ABCD-blad för coachingsamtal.",["A4, Word","Ifyllbart"],["Förlagsbyrån: Bokcoaching"],""),
  ("lektionsmaterial","Lektionsmaterial","plan","Material för bokcoachingen: de åtta armarna som moduler.",["Lektionsblad","Övningar","Presentation"],["Förlagsbyrån: Bokcoaching","Spökskrivare"],""),
  ("funnel","Funnel för bokcoaching","plan","Vägen från första kontakt till antagning.",["Landningssida","Ansökan","Antagningsbesked"],["Förlagsbyrån: Bokcoaching"],""),
