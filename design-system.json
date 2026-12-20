@@ -1,0 +1,206 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T19:56:36Z"
+ },
+ "title": "Sjöhäxan Förlagsbyrå",
+ "namespace": "SjohaxanForlagsbyra",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Ikoner"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "mark-glaciar.svg",
+    "mark-djupvatten.svg",
+    "mark-koppar.svg",
+    "lockup-glaciar.svg",
+    "lockup-djupvatten.svg",
+    "sigill-glaciar.svg",
+    "sigill-djupvatten.svg"
+   ],
+   "files": {
+    "mark-glaciar.svg": {
+     "name": "mark-glaciar.svg",
+     "blob": "2ca6dbefd31c3974f4307a69b00398c2",
+     "size": 1706,
+     "type": "image/svg+xml"
+    },
+    "mark-djupvatten.svg": {
+     "name": "mark-djupvatten.svg",
+     "blob": "74f5b5baa33fda746de06eaa345bfe2b",
+     "size": 1706,
+     "type": "image/svg+xml"
+    },
+    "mark-koppar.svg": {
+     "name": "mark-koppar.svg",
+     "blob": "7eed38c407edd51c511c8b6d27993c73",
+     "size": 1706,
+     "type": "image/svg+xml"
+    },
+    "lockup-glaciar.svg": {
+     "name": "lockup-glaciar.svg",
+     "blob": "b055888ea783fc5b5f0834301aaea085",
+     "size": 27417,
+     "type": "image/svg+xml"
+    },
+    "lockup-djupvatten.svg": {
+     "name": "lockup-djupvatten.svg",
+     "blob": "74c32d73636cc22e6d58ae89ebb2c083",
+     "size": 27417,
+     "type": "image/svg+xml"
+    },
+    "sigill-glaciar.svg": {
+     "name": "sigill-glaciar.svg",
+     "blob": "7fc326553204ab084b3ca846b69f419d",
+     "size": 22835,
+     "type": "image/svg+xml"
+    },
+    "sigill-djupvatten.svg": {
+     "name": "sigill-djupvatten.svg",
+     "blob": "7d81e7d3cd20d8f6b05724de0c4253a6",
+     "size": 22835,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Ikoner": {
+   "name": "Ikoner",
+   "tile": "s",
+   "order": [
+    "01-varfor-djupvatten.svg",
+    "01-varfor-glaciar.svg",
+    "02-rosten-djupvatten.svg",
+    "02-rosten-glaciar.svg",
+    "03-fundamentet-djupvatten.svg",
+    "03-fundamentet-glaciar.svg",
+    "04-flodet-djupvatten.svg",
+    "04-flodet-glaciar.svg",
+    "05-gestalterna-djupvatten.svg",
+    "05-gestalterna-glaciar.svg",
+    "06-hantverket-djupvatten.svg",
+    "06-hantverket-glaciar.svg",
+    "07-roda-traden-djupvatten.svg",
+    "07-roda-traden-glaciar.svg",
+    "08-blacket-djupvatten.svg",
+    "08-blacket-glaciar.svg"
+   ],
+   "files": {
+    "01-varfor-djupvatten.svg": {
+     "name": "01-varfor-djupvatten.svg",
+     "blob": "bdee49856ce36ce4e905478aa4938894",
+     "size": 311,
+     "type": "image/svg+xml"
+    },
+    "01-varfor-glaciar.svg": {
+     "name": "01-varfor-glaciar.svg",
+     "blob": "3e6b06a01188afdee898d2c0a4faefd2",
+     "size": 311,
+     "type": "image/svg+xml"
+    },
+    "02-rosten-djupvatten.svg": {
+     "name": "02-rosten-djupvatten.svg",
+     "blob": "40e0850924bc1933f616e96b43af9368",
+     "size": 348,
+     "type": "image/svg+xml"
+    },
+    "02-rosten-glaciar.svg": {
+     "name": "02-rosten-glaciar.svg",
+     "blob": "f0850d754db4dac8e694a28601de1705",
+     "size": 348,
+     "type": "image/svg+xml"
+    },
+    "03-fundamentet-djupvatten.svg": {
+     "name": "03-fundamentet-djupvatten.svg",
+     "blob": "3afdba309810d5a09e1c83f0ae730622",
+     "size": 392,
+     "type": "image/svg+xml"
+    },
+    "03-fundamentet-glaciar.svg": {
+     "name": "03-fundamentet-glaciar.svg",
+     "blob": "48e6c010fbab17465c1cbdad006f908f",
+     "size": 392,
+     "type": "image/svg+xml"
+    },
+    "04-flodet-djupvatten.svg": {
+     "name": "04-flodet-djupvatten.svg",
+     "blob": "317555220931ccd42596021bcf504755",
+     "size": 390,
+     "type": "image/svg+xml"
+    },
+    "04-flodet-glaciar.svg": {
+     "name": "04-flodet-glaciar.svg",
+     "blob": "68abc7ed5977329bca7ada5ec9dac0c9",
+     "size": 390,
+     "type": "image/svg+xml"
+    },
+    "05-gestalterna-djupvatten.svg": {
+     "name": "05-gestalterna-djupvatten.svg",
+     "blob": "a97c4e75c50354fd72a0cd4037dd544b",
+     "size": 372,
+     "type": "image/svg+xml"
+    },
+    "05-gestalterna-glaciar.svg": {
+     "name": "05-gestalterna-glaciar.svg",
+     "blob": "acdbc451ec04f3a2c6f5071c10ac26c6",
+     "size": 372,
+     "type": "image/svg+xml"
+    },
+    "06-hantverket-djupvatten.svg": {
+     "name": "06-hantverket-djupvatten.svg",
+     "blob": "dc248c08faeb35e1d3c64616f73a6400",
+     "size": 332,
+     "type": "image/svg+xml"
+    },
+    "06-hantverket-glaciar.svg": {
+     "name": "06-hantverket-glaciar.svg",
+     "blob": "a59a7a7572d18f9ea97a3feb155cc270",
+     "size": 332,
+     "type": "image/svg+xml"
+    },
+    "07-roda-traden-djupvatten.svg": {
+     "name": "07-roda-traden-djupvatten.svg",
+     "blob": "8db5b39e2985f1eeadcaafd2b47767f4",
+     "size": 270,
+     "type": "image/svg+xml"
+    },
+    "07-roda-traden-glaciar.svg": {
+     "name": "07-roda-traden-glaciar.svg",
+     "blob": "930347b117c87bc562c120cbb06f71ef",
+     "size": 270,
+     "type": "image/svg+xml"
+    },
+    "08-blacket-djupvatten.svg": {
+     "name": "08-blacket-djupvatten.svg",
+     "blob": "b04d048607b703210884e423afd854bf",
+     "size": 314,
+     "type": "image/svg+xml"
+    },
+    "08-blacket-glaciar.svg": {
+     "name": "08-blacket-glaciar.svg",
+     "blob": "d89a5d01608caf4e51726a8b1c6426cf",
+     "size": 314,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Janna",
+  "at": "2026-12-13T19:56:36Z",
+  "via": "Claude (projekttråd)",
+  "note": "Första versionen: färger, typografi, loggor, ikoner, antagningskort och PR-film."
+ }
+}

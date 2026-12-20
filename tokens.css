@@ -1,0 +1,57 @@
+/* Sjöhäxan Förlagsbyrå — generated from tokens.json */
+:root, [data-theme="djup"] {
+  --grund: #17313e;
+  --grund-hojd: #1e3c4a;
+  --blacket: #0b1a21;
+  --text: #e9f1f2;
+  --text-dampad: #a6bccb;
+  --linje: #2f4f5e;
+  --salvia: #94a78e;
+  --salvia-text: #94a78e;
+  --koppar: #b24b2b;
+  --koppar-ljus: #d9714f;
+  --pa-koppar: #e9f1f2;
+  --irrbloss: #d7eef4;
+  --isbla: #8fbfd0;
+  --lin: #e4ddc8;
+  --fokus: #d7eef4;
+}
+[data-theme="dag"] {
+  --grund: #e9f1f2;
+  --grund-hojd: #ffffff;
+  --blacket: #0b1a21;
+  --text: #17313e;
+  --text-dampad: #4a6a7c;
+  --linje: #c9d6db;
+  --salvia: #94a78e;
+  --salvia-text: #56684f;
+  --koppar: #b24b2b;
+  --koppar-ljus: #b24b2b;
+  --pa-koppar: #e9f1f2;
+  --irrbloss: #8fbfd0;
+  --isbla: #8fbfd0;
+  --lin: #e4ddc8;
+  --fokus: #17313e;
+}
+:root {
+  --steg-1: 4px;
+  --steg-2: 8px;
+  --steg-3: 16px;
+  --steg-4: 24px;
+  --steg-5: 40px;
+  --steg-6: 64px;
+  --kant-skarp: 0px;
+  --kant-mjuk: 2px;
+  --kant-rund: 50%;
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-brod: "Karla", system-ui, sans-serif;
+  --font-order: "IBM Plex Mono", ui-monospace, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 72px; line-height: 0.95; font-weight: 500; letter-spacing: -0.01em; }
+.display-l { font-family: var(--font-display); font-size: 48px; line-height: 1.05; font-weight: 400; }
+.rubrik { font-family: var(--font-display); font-size: 28px; line-height: 1.2; font-weight: 400; }
+.citat { font-family: var(--font-display); font-size: 22px; line-height: 1.4; font-weight: 400; font-style: italic; }
+.brod { font-family: var(--font-brod); font-size: 17px; line-height: 1.6; font-weight: 400; }
+.brod-liten { font-family: var(--font-brod); font-size: 14px; line-height: 1.5; font-weight: 400; }
+.order { font-family: var(--font-order); font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: 0.28em; }
+.order-stor { font-family: var(--font-order); font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: 0.22em; }

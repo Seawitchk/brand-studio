@@ -1,0 +1,1 @@
+Antagningskortet: frågan "Är du av det rätta virket?", vad vi söker, vad vi inte tar in, knappen Ansök och sigillet med antalet platser. Följer temat. Knappen öppnar ett mejl till info@sjohaxan.se. Använd det på webbsidan och som bild i antagningsperioden. Ändra inte kraven utan Jannas ord.

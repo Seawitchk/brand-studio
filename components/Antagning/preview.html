@@ -1,0 +1,50 @@
+<!-- @dsCard group="Antagning" height=560 width=960 subtitle="Antagningskortet: kraven, nejen och knappen. Följer temat." -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+html,body{margin:0;background:var(--grund);color:var(--text);font-family:var(--font-brod)}
+*{box-sizing:border-box}
+.kort{width:960px;margin:0 auto;padding:var(--steg-6);display:grid;grid-template-columns:1fr 200px;gap:var(--steg-5);background:var(--grund-hojd);border:1px solid var(--linje);border-radius:var(--kant-skarp)}
+.order{font-family:var(--font-order);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--salvia-text)}
+h2{font-family:var(--font-display);font-weight:500;font-size:48px;line-height:1.05;margin:var(--steg-3) 0 var(--steg-4)}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:var(--steg-5);margin-bottom:var(--steg-5)}
+ul{margin:var(--steg-3) 0 0;padding:0;list-style:none;display:grid;gap:var(--steg-2)}
+li{font-size:17px;line-height:1.5;padding-left:22px;position:relative}
+li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--salvia)}
+.nej li{color:var(--text-dampad)}
+.nej li::before{background:var(--linje)}
+.nej .order{color:var(--text-dampad)}
+.rad{display:flex;align-items:center;gap:var(--steg-4);border-top:1px solid var(--linje);padding-top:var(--steg-4)}
+.knapp{font-family:var(--font-order);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;background:var(--koppar);color:var(--pa-koppar);border:0;border-radius:var(--kant-skarp);padding:14px 22px;text-decoration:none}
+.knapp:focus-visible{outline:2px solid var(--fokus);outline-offset:3px}
+.rad p{margin:0;color:var(--text-dampad);font-size:15px;line-height:1.5}
+.sigill{display:flex;flex-direction:column;align-items:center;gap:var(--steg-3);text-align:center}
+.sigill img{width:180px;height:180px}
+.platser{font-family:var(--font-display);font-size:64px;line-height:1}
+html[data-theme="dag"] .s-mork{display:none}
+html:not([data-theme="dag"]) .s-ljus{display:none}
+</style></head><body>
+<div class="kort">
+ <div>
+  <span class="order">Antagning · två gånger per år</span>
+  <h2>Är du av det rätta virket?</h2>
+  <div class="lista">
+   <div><span class="order">Vi söker dig som</span>
+    <ul><li>har något ovanligt att berätta</li><li>levererar på deadline, varje gång</li><li>tål ärlig feedforward</li><li>vill gå längre än du vågat ensam</li></ul></div>
+   <div class="nej"><span class="order">Vi tar inte in</span>
+    <ul><li>nybörjare som vill lära sig skriva</li><li>drömmare utan plan</li><li>den som söker beröm, inte en bok</li></ul></div>
+  </div>
+  <div class="rad">
+   <a class="knapp" href="mailto:info@sjohaxan.se?subject=Ans%C3%B6kan%20F%C3%B6rlagsbyr%C3%A5">Ansök</a>
+   <p>En A4 om varför boken måste finnas, och tio sidor utkast. Sedan ett samtal. Sedan ett besked.</p>
+  </div>
+ </div>
+ <div class="sigill">
+  <img class="s-mork" src="../../assets/Logos/sigill-glaciar.svg" alt="Sigillet Av rätta virket">
+  <img class="s-ljus" src="../../assets/Logos/sigill-djupvatten.svg" alt="Sigillet Av rätta virket">
+  <span class="platser">4</span>
+  <span class="order">platser åt gången</span>
+  <span style="font-size:14px;color:var(--text-dampad)">Tre skriver själva.<br>En berättar.</span>
+ </div>
+</div>
+</body></html>

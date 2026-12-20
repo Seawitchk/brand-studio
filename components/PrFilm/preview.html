@@ -1,0 +1,163 @@
+<!-- @dsCard group="Film" height=640 width=960 subtitle="PR-filmen, 64 sekunder. Spelas upp av sig själv, klicka på en scen för att hoppa." -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+html,body{margin:0;background:var(--grund);color:var(--text);font-family:var(--font-brod)}
+.wrap{width:960px;margin:0 auto}
+.stage{position:relative;width:960px;height:540px;overflow:hidden;background:var(--blacket);color:var(--text)}
+.stage *{box-sizing:border-box}
+[data-in]{opacity:0;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+[data-in].on{opacity:1}
+.rise{transform:translateY(14px)} .rise.on{transform:none}
+.c{position:absolute;left:0;right:0;text-align:center}
+.order{font-family:var(--font-order);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+.ostor{font-family:var(--font-order);font-size:15px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.dl{font-family:var(--font-display);font-size:48px;line-height:1.05;font-weight:400}
+.dxl{font-family:var(--font-display);font-size:72px;line-height:.95;font-weight:500}
+.cit{font-family:var(--font-display);font-style:italic;font-size:26px;line-height:1.35}
+.mut{color:var(--text-dampad)} .sal{color:var(--salvia-text)} .kop{color:var(--koppar-ljus)}
+/* ögat */
+.eye{position:absolute;left:430px;top:170px;width:100px;height:60px;transform:scaleY(.04);transition:transform 1.4s cubic-bezier(.3,.8,.2,1),opacity .9s}
+.eye.on{transform:scaleY(1)}
+/* bläckfisken */
+.oct{position:absolute;left:370px;top:96px;width:220px;height:317px;opacity:0;transition:transform 1.6s cubic-bezier(.3,.7,.2,1),opacity 1s}
+.oct .mantle{fill:var(--salvia)}
+.oct .arm{fill:none;stroke:var(--salvia);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.3s ease}
+.oct .arms{transform-origin:50px 76px;transition:transform 1.4s cubic-bezier(.3,.7,.2,1)}
+.oct.krupen{opacity:1;transform:translateY(30px) scale(.6)}
+.oct.krupen .arms{transform:scaleY(.32) scaleX(.7)}
+.oct.ute{opacity:1;transform:translateY(40px) scale(1.05)}
+.oct.ute .arm{stroke-dashoffset:1}
+.oct.ute .arm.on{stroke-dashoffset:0}
+.oct.samla{opacity:1;transform:translateY(40px) scale(.75)}
+.oct.samla .arms{transform:scaleY(.4) scaleX(.6)}
+.oct.raket{opacity:1;transform:translateY(-760px) scale(.9);transition:transform 2.2s cubic-bezier(.6,0,.4,1),opacity 1s}
+.oct.raket .arms{transform:scaleY(1.5) scaleX(.45)}
+.oct .eyeh{fill:var(--irrbloss)}
+.ink{position:absolute;border-radius:50%;background:var(--salvia);opacity:0;transform:scale(.2);transition:opacity 2.4s,transform 3s ease-out}
+.ink.on{opacity:.14;transform:scale(1)}
+/* antagning */
+.steps{position:absolute;left:96px;top:150px;width:768px;display:grid;gap:22px}
+.step{display:grid;grid-template-columns:120px 1fr;align-items:baseline;border-top:1px solid var(--linje);padding-top:14px}
+.step .n{font-family:var(--font-display);font-size:40px;color:var(--salvia-text)}
+.step b{font-family:var(--font-display);font-weight:400;font-size:28px;display:block}
+.step span{color:var(--text-dampad);font-size:17px}
+.virke{position:absolute;inset:0;background:var(--blacket);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.rule{width:64px;height:2px;background:var(--koppar)}
+/* armar */
+.lbl{position:absolute;width:290px;display:flex;gap:14px;align-items:flex-start}
+.lbl.v{left:56px;flex-direction:row-reverse;text-align:right}
+.lbl.h{left:614px}
+.lbl svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--salvia);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lbl.kop svg{stroke:var(--koppar-ljus)}
+.lbl .order{display:block;color:var(--text)}
+.lbl .ls{display:block;color:var(--text-dampad);font-size:15px;margin-top:4px}
+/* vägar */
+.paths{position:absolute;left:96px;right:96px;top:160px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.path{border-top:2px solid var(--salvia);padding-top:18px}
+.path.k{border-color:var(--koppar)}
+.path h3{font-family:var(--font-display);font-weight:400;font-size:34px;margin:10px 0 12px}
+.path p{margin:0;color:var(--text-dampad);font-size:17px;line-height:1.6}
+/* slutkort */
+.endmark{position:absolute;left:432px;top:84px;width:96px;height:138px}
+.endmark .mantle{fill:var(--salvia)} .endmark .arm{fill:none;stroke:var(--salvia);stroke-width:3;stroke-linecap:round}
+.endmark .eyeh{fill:var(--irrbloss)}
+/* kontroller */
+.ctl{display:flex;align-items:center;gap:8px;padding:12px 0;flex-wrap:wrap}
+.ctl button{font-family:var(--font-order);font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:transparent;color:var(--text);border:1px solid var(--linje);border-radius:var(--kant-skarp);padding:8px 10px;cursor:pointer}
+.ctl button.play{background:var(--koppar);color:var(--pa-koppar);border-color:var(--koppar);min-width:84px}
+.ctl button.cur{border-color:var(--text)}
+.ctl button:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.ctl .t{margin-left:auto;font-family:var(--font-order);font-size:12px;color:var(--text-dampad)}
+.bar{height:2px;background:var(--linje)} .bar i{display:block;height:2px;background:var(--koppar);width:0}
+@media (prefers-reduced-motion:reduce){[data-in],.oct,.oct .arms,.oct .arm,.eye,.ink{transition-duration:.01s!important}}
+</style></head><body>
+<div class="wrap">
+<div class="stage" data-theme="djup" id="stage" aria-label="PR-film för Sjöhäxan Förlagsbyrå">
+
+ <!-- 0 · Frågan -->
+ <svg class="eye" data-in="0.4" data-out="5.6" viewBox="0 0 100 60" aria-hidden="true"><path d="M2 30 Q50 -6 98 30 Q50 66 2 30Z" fill="none" stroke="var(--irrbloss)" stroke-width="2"/><circle cx="50" cy="30" r="12" fill="var(--irrbloss)"/></svg>
+ <div class="c dl rise" style="top:300px" data-in="1.8" data-out="5.6">Har du något ovanligt att berätta…?</div>
+
+ <!-- 1 · Fyra -->
+ <div class="c order sal" style="top:56px" data-in="6.2" data-out="11.6">Sjöhäxan · Förlagsbyrå</div>
+ <div class="c dxl rise" style="top:378px" data-in="7" data-out="11.6">Vi tar in fyra.</div>
+ <div class="c mut rise" style="top:462px;font-size:19px" data-in="8.4" data-out="11.6">Tre som skriver själva. En som berättar, medan jag skriver.</div>
+
+ <!-- 2 · Antagningen -->
+ <div class="c order sal" style="top:72px" data-in="12.2" data-out="19.6">Antagning · två gånger per år</div>
+ <div class="steps">
+  <div class="step rise" data-in="13" data-out="19.6"><span class="n">01</span><div><b>Ansökan</b><span>En A4 om varför boken måste finnas. Tio sidor utkast.</span></div></div>
+  <div class="step rise" data-in="14.8" data-out="19.6"><span class="n">02</span><div><b>Audition</b><span>Ett samtal. Jag lyssnar efter rösten, och efter modet.</span></div></div>
+  <div class="step rise" data-in="16.6" data-out="19.6"><span class="n">03</span><div><b>Beslut</b><span>En inbjudan, eller ett ärligt nej. Inga nybörjare, inga drömmare.</span></div></div>
+ </div>
+ <div class="virke" data-in="20" data-out="25.4">
+  <div class="ostor kop">Vi letar efter dem som levererar</div>
+  <div class="dxl">Är du av det rätta virket?</div>
+  <div class="rule"></div>
+ </div>
+
+ <!-- 3 · Åtta armar -->
+ <div class="c order sal" style="top:40px" data-in="25.6" data-out="40.6">En alkemisk process i åtta steg</div>
+ <div class="lbl v" style="top:128px" data-in="26.30" data-out="41"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19"/><path d="M12 6.5 13.6 10.4 17.5 12 13.6 13.6 12 17.5 10.4 13.6 6.5 12 10.4 10.4Z"/></svg><div><span class="order">01 · VARFÖR</span><span class="ls">Elden du skriver ur</span></div></div><div class="lbl v" style="top:206px" data-in="27.55" data-out="41"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><path d="M9 8.5a5 5 0 0 1 0 7"/><path d="M12.5 5.5a9 9 0 0 1 0 13"/><path d="M16 2.8a13 13 0 0 1 0 18.4"/></svg><div><span class="order">02 · RÖSTEN</span><span class="ls">Bara du låter så</span></div></div><div class="lbl v" style="top:284px" data-in="28.80" data-out="41"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 6.5v14"/><path d="M8 10h8"/><path d="M4 14.5c.8 4 4.2 6 8 6s7.2-2 8-6"/><path d="M2.8 16.2 4 14.3l2 1.2M21.2 16.2 20 14.3l-2 1.2"/></svg><div><span class="order">03 · FUNDAMENTET</span><span class="ls">Synopsis före första ordet</span></div></div><div class="lbl v" style="top:362px" data-in="30.05" data-out="41"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 8c2.4-2.2 4.7-2.2 7 0s4.7 2.2 7 0 4.7-2.2 7 0"/><path d="M2.5 13c2.4-2.2 4.7-2.2 7 0s4.7 2.2 7 0 4.7-2.2 7 0"/><path d="M2.5 18c2.4-2.2 4.7-2.2 7 0s4.7 2.2 7 0 4.7-2.2 7 0"/></svg><div><span class="order">04 · FLÖDET</span><span class="ls">Rutin slår inspiration</span></div></div><div class="lbl h" style="top:128px" data-in="31.30" data-out="41"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><path d="M2.8 20c.4-3.8 2.6-6 5.7-6s5.3 2.2 5.7 6"/><circle cx="16" cy="7" r="2.6"/><path d="M15.2 12.6c3.4-.4 5.6 1.8 6 5.4"/></svg><div><span class="order">05 · GESTALTERNA</span><span class="ls">Människorna som bär berättelsen</span></div></div><div class="lbl h" style="top:206px" data-in="32.55" data-out="41"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-6.5.6-11.5 4.8-13.5 11l2.5 2.5c6.2-2 10.4-7 11-13.5Z"/><path d="M7 14.5 3.5 20.5"/><path d="M11 9.5 14.5 13"/></svg><div><span class="order">06 · HANTVERKET</span><span class="ls">Scen, spänning, gestaltning</span></div></div><div class="lbl h kop" style="top:284px" data-in="33.80" data-out="41"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c4 0 5.5-9 9.5-9 2.6 0 3 3.6.6 3.6S9.6 8 12.4 8c4 0 5.6 9 9.6 9"/></svg><div><span class="order">07 · RÖDA TRÅDEN</span><span class="ls">Allt pekar åt samma håll</span></div></div><div class="lbl h" style="top:362px" data-in="35.05" data-out="41"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c3.3 4.5 6 8 6 11.2a6 6 0 0 1-12 0c0-3.2 2.7-6.7 6-11.2Z"/><path d="M9.2 14.5a2.9 2.9 0 0 0 2.6 2.7"/></svg><div><span class="order">08 · BLÄCKET</span><span class="ls">Färdigt manus, redo att ges vidare</span></div></div>
+
+ <!-- 4 · Två vägar -->
+ <div class="c order sal" style="top:72px" data-in="41.4" data-out="48.6">Två vägar till samma bok</div>
+ <div class="paths">
+  <div class="path rise" data-in="42" data-out="48.6"><span class="order sal">Väg 1</span><h3>Du skriver själv</h3><p>Deadlines varannan vecka. Coachsamtal emellan. Inga ursäkter, bara nästa sida.</p></div>
+  <div class="path k rise" data-in="43.6" data-out="48.6"><span class="order kop">Väg 2</span><h3>Du berättar, jag skriver</h3><p>Jag intervjuar dig och skriver boken. Du läser, stryker och godkänner. Memoar, roman eller fakta.</p></div>
+ </div>
+
+ <!-- 5 · Raketen -->
+ <div class="ink" style="left:330px;top:170px;width:300px;height:300px" data-in="51.6" data-out="56"></div>
+ <div class="ink" style="left:420px;top:260px;width:180px;height:180px;transition-delay:.3s" data-in="51.8" data-out="56"></div>
+ <div class="c cit rise" style="top:400px" data-in="52.6" data-out="56">Det du bär på blir något du kan ge vidare.</div>
+
+ <svg class="oct" id="oct" viewBox="0 0 100 144" aria-hidden="true">
+  <g class="arms"><path class="arm" pathLength="1" data-in="26.00" data-out="49" d="M33.00 76 C33.00 100 32.00 112.0 14.00 114.00 A3.6 3.6 0 1 1 10.40 110.40"/><path class="arm" pathLength="1" data-in="27.25" data-out="49" d="M37.86 76 C37.86 100 37.14 113.14285714285714 24.29 118.00 A3.6 3.6 0 1 1 20.69 114.40"/><path class="arm" pathLength="1" data-in="28.50" data-out="49" d="M42.71 76 C42.71 100 42.29 114.28571428571429 34.57 122.00 A3.6 3.6 0 1 1 30.97 118.40"/><path class="arm" pathLength="1" data-in="29.75" data-out="49" d="M47.57 76 C47.57 100 47.43 115.42857142857143 44.86 126.00 A3.6 3.6 0 1 1 41.26 122.40"/><path class="arm" pathLength="1" data-in="31.00" data-out="49" d="M52.43 76 C52.43 100 52.57 115.42857142857143 55.14 126.00 A3.6 3.6 0 1 0 58.74 122.40"/><path class="arm" pathLength="1" data-in="32.25" data-out="49" d="M57.29 76 C57.29 100 57.71 114.28571428571429 65.43 122.00 A3.6 3.6 0 1 0 69.03 118.40"/><path class="arm" pathLength="1" data-in="33.50" data-out="49" d="M62.14 76 C62.14 100 62.86 113.14285714285714 75.71 118.00 A3.6 3.6 0 1 0 79.31 114.40"/><path class="arm" pathLength="1" data-in="34.75" data-out="49" d="M67.00 76 C67.00 100 68.00 112.0 86.00 114.00 A3.6 3.6 0 1 0 89.60 110.40"/></g>
+  <path class="mantle" fill-rule="evenodd" d="M50 6 C70 6 80 26 80 48 C80 64 72 74 62 78 L38 78 C28 74 20 64 20 48 C20 26 30 6 50 6 Z M40 50 Q50 41 60 50 Q50 59 40 50 Z M50 46.5 A3.5 3.5 0 1 1 49.99 46.5 Z"/>
+ </svg>
+
+ <!-- 6 · Slutkort -->
+ <svg class="endmark" data-in="56.4" data-out="64" viewBox="0 0 100 144" aria-hidden="true"><g><path class="arm" d="M33.00 76 C33.00 100 32.00 112.0 14.00 114.00 A3.6 3.6 0 1 1 10.40 110.40"/><path class="arm" d="M37.86 76 C37.86 100 37.14 113.14285714285714 24.29 118.00 A3.6 3.6 0 1 1 20.69 114.40"/><path class="arm" d="M42.71 76 C42.71 100 42.29 114.28571428571429 34.57 122.00 A3.6 3.6 0 1 1 30.97 118.40"/><path class="arm" d="M47.57 76 C47.57 100 47.43 115.42857142857143 44.86 126.00 A3.6 3.6 0 1 1 41.26 122.40"/><path class="arm" d="M52.43 76 C52.43 100 52.57 115.42857142857143 55.14 126.00 A3.6 3.6 0 1 0 58.74 122.40"/><path class="arm" d="M57.29 76 C57.29 100 57.71 114.28571428571429 65.43 122.00 A3.6 3.6 0 1 0 69.03 118.40"/><path class="arm" d="M62.14 76 C62.14 100 62.86 113.14285714285714 75.71 118.00 A3.6 3.6 0 1 0 79.31 114.40"/><path class="arm" d="M67.00 76 C67.00 100 68.00 112.0 86.00 114.00 A3.6 3.6 0 1 0 89.60 110.40"/></g><path class="mantle" fill-rule="evenodd" d="M50 6 C70 6 80 26 80 48 C80 64 72 74 62 78 L38 78 C28 74 20 64 20 48 C20 26 30 6 50 6 Z M40 50 Q50 41 60 50 Q50 59 40 50 Z M50 46.5 A3.5 3.5 0 1 1 49.99 46.5 Z"/></svg>
+ <div class="c order sal" style="top:248px" data-in="57" data-out="64">Sjöhäxan</div>
+ <div class="c dxl" style="top:272px" data-in="57" data-out="64">Förlagsbyrå</div>
+ <div class="c cit mut rise" style="top:378px" data-in="58.4" data-out="64">Har du något ovanligt att berätta…?</div>
+ <div class="c order" style="top:470px" data-in="59.6" data-out="64">sjohaxan.se</div>
+</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="ctl" id="ctl">
+ <button class="play" id="play">Paus</button>
+ <button data-j="0">Frågan</button><button data-j="6">Fyra</button><button data-j="12">Antagning</button><button data-j="25.4">Armarna</button><button data-j="41">Vägarna</button><button data-j="49">Raketen</button><button data-j="56">Slut</button>
+ <span class="t" id="t">0:00 / 1:04</span>
+</div>
+</div>
+<script>
+(function(){
+ var END=64,t=0,last=null,playing=true;
+ var els=[].slice.call(document.querySelectorAll('#stage [data-in]'));
+ var oct=document.getElementById('oct'),bar=document.getElementById('bar'),tt=document.getElementById('t'),pb=document.getElementById('play');
+ var jumps=[].slice.call(document.querySelectorAll('[data-j]'));
+ function octState(t){
+  if(t>=6.6&&t<11.6) return 'krupen';
+  if(t>=25.6&&t<40.6) return 'ute';
+  if(t>=49&&t<50.8) return 'samla';
+  if(t>=50.8&&t<52.6) return 'raket';
+  return '';
+ }
+ function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+ function render(){
+  for(var i=0;i<els.length;i++){var e=els[i],a=+e.dataset.in,b=+e.dataset.out;e.classList.toggle('on',t>=a&&t<b)}
+  var s=octState(t);oct.setAttribute('class','oct'+(s?' '+s:''));
+  if(t>=52.6&&t<56) oct.style.opacity=0; else oct.style.opacity='';
+  bar.style.width=(t/END*100)+'%';tt.textContent=fmt(t)+' / '+fmt(END);
+  var cur=0;jumps.forEach(function(j,i){if(t>=+j.dataset.j)cur=i});jumps.forEach(function(j,i){j.classList.toggle('cur',i===cur)});
+ }
+ function loop(ts){if(last!==null&&playing){t+=(ts-last)/1000;if(t>=END)t=0}last=ts;render();requestAnimationFrame(loop)}
+ pb.onclick=function(){playing=!playing;pb.textContent=playing?'Paus':'Spela'};
+ jumps.forEach(function(j){j.onclick=function(){t=+j.dataset.j;render()}});
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;pb.textContent='Spela';t=6.5}
+ requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
