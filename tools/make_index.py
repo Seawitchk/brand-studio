@@ -36,8 +36,8 @@ nav = [("dashboard","dash","Översikt",None),("guide","guide","Varumärkesguide"
        ("filmer","film","Filmer","pagar"),("feedback","feed","Feedback","pagar"),("nedladdningar","down","Nedladdningar","live")]
 status = {"live":'<span class="badge live">Live</span>',"pagar":'<span class="badge pagar">Pågår</span>'}
 
-BF=[("Djupvatten","#17313E"),("Irrbloss","#D7EEF4"),("Isblå","#8FBFD0"),("Stålblå","#5E86A0"),("Glaciärdimma","#E9F1F2"),("Tång / salvia","#94A78E"),("Lin / sand","#E4DDC8"),("Havsros","#E7A9A0"),("Koppar, flätan","#B24B2B")]
-FASER=[("Mystery · förlag","#94A78E","grön"),("Loves · friskvård","#8FBFD0","isblå"),("Strategy · ledarskap","#E7A9A0","rosa")]
+BF=[("Djupvatten","#17313E",None,"Grunden"),("Stålblå","#5E86A0","#A6BCCB","Mörkare blå"),("Isblå","#8FBFD0","#C1DCE5","Huvudaccent"),("Irrbloss","#D7EEF4",None,"Flamkärnan"),("Glaciärdimma","#E9F1F2",None,"Ljus bakgrund"),("Tång / salvia","#94A78E","#C4CFC1","Förlag"),("Lin / sand","#E4DDC8","#EFEADD","Varm neutral"),("Havsros","#E7A9A0","#F2D0CB","Den rosa tonen"),("Koppar, flätan","#B24B2B",None,"Den enda värmen")]
+FASER=[("Förlag","Magi","#94A78E","#94A78E / #C4CFC1",False),("Friskvård","Älskar","#8FBFD0","#8FBFD0 / #C1DCE5",False),("Ledarskap","Strategi","#B24B2B","#B24B2B",True)]
 FRAGOR=["Brödtextsnitt för böckerna (Helvetica är tung i en roman)","Logoregler: varianter, frizon, minsta storlek, placering","Loggan i svart som ett sigill, eller i djupvatten och irrbloss","Kontrasttabell för paletten","Avsändarlogik för imprints och heteronymer"]
 NASTA=["Scanna in ikonskisserna och Sjöhäxan i lager","Ladda upp juli-skisserna och badgen med oljekannan","Bestäm brödtextsnitt och logoregler","Kolla Affinity innan köp","Bygga mallarna, en i taget"]
 MALLAR=[("Bokinlaga","prosa"),("Fotobok","helsida, bild + bildtext, uppslag"),("Omslag","fram, rygg, bak"),("Kortlekar","format, baksidor, återkommande mönster"),("Vykort",""),("Reel- och inläggskort",""),("Coachingblad","ABCD"),("Funnel för bokcoaching",""),("Guidade turer","")]
@@ -55,7 +55,7 @@ IMPRINTS=[
   ["Bokningssida","Prislista","Presentkort"]),
 ]
 cards = [
- ("guide","guide","Varumärkesguide","Färger, loggor, typografi, röst och ton, och regler för hur allt används.","9 färger · 3 faser · 3 typsnitt","Blue Flame, de tre faserna, mönsterprincipen och öppna frågor."),
+ ("guide","guide","Varumärkesguide","Färger, loggor, typografi, röst och ton, och regler för hur allt används.","9 färger, skarp och pastell · 3 typsnitt","Blue Flame, de tre faserna, mönsterprincipen och öppna frågor."),
  ("karaktarer","char","Karaktärer","Bläckfisken och Sjöhäxan: märke, lägen, uttryck och delar för dockanimation.","1 karaktär · 3 lägen","Ny figur där Sjöhäxan och bläckfisken slås ihop är på skissbordet. Janna skannar in delarna."),
  ("tillgangar","asset","Tillgångar","Alla loggor och bilder med format och användning.",f"{len(logos)} loggor · 3 väntar","Häxhattsloggan, badgen och handskisserna väntar på uppladdning."),
  ("mallar","tmpl","Mallar","Grundmall plus accent: bokinlaga, fotobok, omslag, kortlekar, vykort, inläggskort och coachingblad.","3 klara · 9 planerade","Scorecard, omslag och antagningskort finns. Bokmallarna byggs en i taget."),
@@ -82,9 +82,13 @@ for id,name,col,acc,st,desc,groups,mallar in IMPRINTS:
 sections["dashboard"] = f'''<h1>Arbetsyta</h1><p class="lead">Sjöhäxan Communications · utkast v1. Grunden för allt eget skapande: färdiga mallar så att det bara blir att göra.</p><h2>Arkitektur</h2>{arkitektur}<h2>Brand studion</h2><div class="cards">{"".join(card(*c) for c in cards)}</div>
 <div class="panels"><div class="panel"><h3>Nästa steg</h3><ul class="check">{"".join(f"<li>{x}</li>" for x in NASTA)}</ul></div><div class="panel"><h3>Öppna frågor</h3><ul class="check q">{"".join(f"<li>{q}</li>" for q in FRAGOR)}</ul></div></div>'''
 sections["guide"] = f'''<h1>Varumärkesguide</h1><div class="text">{intro}</div>
-<h2>Färger</h2><div class="farger">{"".join(f'<div class="farg"><span style="background:var(--{c})"></span><strong>{d}</strong><code>--{c} · {hexes.get(c,"")}</code></div>' for c,d in colors)}</div>
-<h2>Hela Blue Flame-paletten</h2><div class="farger">{"".join(f'<div class="farg"><span style="background:{h}"></span><strong>{n}</strong><code>{h}</code></div>' for n,h in BF)}</div>
-<h2>De tre faserna</h2><p class="lead">The Three Phased Witch. Kan bli accentfärgerna i mallarna.</p><div class="farger">{"".join(f'<div class="farg"><span style="background:{h}"></span><strong>{n}</strong><code>{d}</code></div>' for n,h,d in FASER)}</div>
+<h2>Färger</h2><p class="lead">The Blue Flame of the North. Isblått, djupt vatten och en enda värme: kopparn i flätan. Övre raden skarp, nedre pastell.</p>
+<div class="band">{"".join(f'<div class="bcol"><span class="bs" style="background:{sk}"></span><span class="bp" style="background:{pa or sk}"></span></div>' for n,sk,pa,d in BF)}</div>
+<div class="bandlbl">{"".join(f'<div><strong>{n}</strong><code>{sk}</code><code>{pa or "ett läge"}</code><small>{d}</small></div>' for n,sk,pa,d in BF)}</div>
+<h2>De tre faserna</h2><p class="lead">Accentfärger för imprints och områden.</p>
+<div class="band fas">{"".join(f'<div class="fcol" style="background:{h};color:{"#E9F1F2" if dk else "#17313E"}"><span class="order" style="color:inherit">{k}</span><span class="ft">{t}</span><code style="color:inherit">{hx}</code></div>' for k,t,h,hx,dk in FASER)}</div>
+<h2>Användning på webben</h2><div class="band tok">{"".join(f'<div class="tcol" style="background:var(--{c})" title="--{c}"></div>' for c,d in colors)}</div>
+<div class="bandlbl tok">{"".join(f'<div><strong>{d}</strong><code>--{c}</code></div>' for c,d in colors)}</div>
 <h2>Typografi</h2><div class="typo"><p class="display-l">Bodoni Moda · Slöjan</p><p class="brod">Karla för all löptext. En tanke per mening. Hellre en fråga än ett påstående.</p><p class="order-stor">IBM PLEX MONO · ORDERN</p></div>
 {"".join(f'<h2>{h}</h2><div class="text">{b}</div>' for h,b in guide.items() if h not in ("Antagningen","Film"))}
 <h2>Principer</h2><div class="text"><p><strong>Grundmall plus accent.</strong> Samma ryggrad i allt: typografi, marginaler, förlagsnamnets placering och bildbeskärning. Varje berättelse eller lek får en egen accentfärg eller textur ur paletten. Böckerna blir syskon, inte kopior.</p><p><strong>Mönsterprincipen.</strong> En modul i flera skalor, inspirerad av girih-kakel i Isfahan och livets blomma. En bricka med kvartscirklar i hörnen bildar hela blommor där fyra brickor möts. Samma bricka blir kortbaksida, försättsblad, vägg och reel-bakgrund. Variera med mittsymbol per serie, accentfärg per lek eller bok, och ram eller ingen ram. Modulen blir starkast om den kommer ur Jannas egna skisser.</p><p><strong>Mönstret som signatur.</strong> Det knyter ihop kronbladen, kvadraten och livets blomma och kan bära profilen utan att loggan behövs överallt.</p><p><strong>Brand soul: kvicksilvrig.</strong> Lås inte fast den. Det enda som är låst är loggans regler.</p><p><strong>Avsändare.</strong> Sjöhäxan är paraplyet. Förlagsbyrån, imprints och heteronymer bär Sjöhäxan som avsändare.</p></div>

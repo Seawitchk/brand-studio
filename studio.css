@@ -124,3 +124,15 @@ nav a.on .dot{outline:1px solid var(--blacket)}
 .knapp{display:inline-block;background:var(--koppar);color:var(--pa-koppar);padding:10px 18px;text-decoration:none;font-family:var(--font-order);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .knapp2{display:inline-block;border:1px solid var(--salvia);color:var(--salvia);padding:9px 18px;text-decoration:none;font-family:var(--font-order);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-left:8px}
 @media (max-width:860px){.docmall{grid-template-columns:1fr}}
+.band{display:flex;max-width:1100px;border:1px solid var(--linje)}
+.bcol{flex:1;display:flex;flex-direction:column}
+.bs{height:120px}.bp{height:70px}
+.bandlbl{display:flex;max-width:1100px;margin-top:var(--steg-2)}
+.bandlbl>div{flex:1;display:flex;flex-direction:column;gap:2px;padding-right:6px;font-size:13px;min-width:0}
+.bandlbl strong{font-weight:600;font-size:14px}
+.bandlbl small{color:var(--text-dampad);font-size:12px}
+.bandlbl code{font-size:11px}
+.band.fas .fcol{flex:1;display:flex;flex-direction:column;gap:4px;padding:var(--steg-4);min-height:150px;justify-content:flex-end}
+.fcol .ft{font-family:var(--font-display);font-size:30px;line-height:1.1}
+.band.tok .tcol{flex:1;height:56px}
+@media (max-width:860px){.band:not(.fas){flex-wrap:wrap}.bcol{flex:0 0 33.33%}.bandlbl{flex-wrap:wrap}.bandlbl>div{flex:0 0 33.33%;margin-bottom:8px}.band.fas{flex-direction:column}.band.tok .tcol{flex:0 0 25%}.bandlbl.tok>div{flex:0 0 25%}}
