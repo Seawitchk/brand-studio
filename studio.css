@@ -157,3 +157,10 @@ nav a.sub.on{color:var(--blacket)}
 .somef svg{max-width:100%;height:auto;align-self:center}
 .somef figcaption{display:flex;flex-direction:column;gap:2px;font-size:14px}
 .somef small{color:var(--text-dampad);font-size:12px}
+.idea{background:var(--grund-hojd);border:1px solid var(--linje);border-left:4px solid var(--acc,var(--salvia));padding:var(--steg-4) var(--steg-5);max-width:900px;margin-bottom:var(--steg-5)}
+.idea p{max-width:780px}
+.kortpar{display:flex;flex-wrap:wrap;gap:var(--steg-5)}
+.kortpar figure{margin:0;display:flex;flex-direction:column;gap:var(--steg-2);max-width:280px}
+.kortpar small{color:var(--text-dampad);font-size:13px}
+.kortpar figcaption{display:flex;flex-direction:column;gap:4px}
+.mini.vanster td:last-child{text-align:left}

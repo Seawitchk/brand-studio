@@ -42,6 +42,12 @@ FRAGOR=["Brödtextsnitt för böckerna (Helvetica är tung i en roman)","Logoreg
 NASTA=["Scanna in ikonskisserna och Sjöhäxan i lager","Ladda upp juli-skisserna och badgen med oljekannan","Bestäm brödtextsnitt och logoregler","Kolla Affinity innan köp","Bygga mallarna, en i taget"]
 MALLAR=[("Bokinlaga","prosa"),("Fotobok","helsida, bild + bildtext, uppslag"),("Omslag","fram, rygg, bak"),("Kortlekar","format, baksidor, återkommande mönster"),("Vykort",""),("Reel- och inläggskort",""),("Coachingblad","ABCD"),("Funnel för bokcoaching",""),("Guidade turer","")]
 VANTAR=[("Häxhattsloggan","Sjöhäxan / Communications"),("Badgen med oljekannan","och juli-skisserna: Kronflamman, Spiran, Förlagssigillet"),("Ikonskisser för hand","bläckfisken i rörelse, sjöhäxan som drar på munnen")]
+PINFO={"mystical-stockholm":'''<div class="idea"><p class="order">IDÉSKISS · DECEMBER 2026 · ALLT ÄR ÖPPET</p><h2 class="flat">Seawitch Cards: Stockholms dolda lek</h2><p>En kortlek med 52 kort och 2 jokrar, med Stockholmsmotiv som Janna själv har fotat. Den ska säljas som souvenir, till exempel på Arlanda. Varje kort har en QR-kod som leder till sjohaxan.se, där det finns mer om motivet: historia, arkitektur, folktro och vad man kan se på plats.</p>
+<p><strong>Känsla.</strong> Mystisk men inte ockult. Vardagliga motiv, som köttbullar med lingon, en björk eller en rönn, får en skruv genom folktro, symbolik och arketyper. Detaljen före helheten: lejonen vid slottet i stället för hela slottet. Det som skiljer leken från andra är linsen, inte valet av platser.</p>
+<p><strong>Struktur.</strong> Spader är makt och sten, hjärter mat och folkliv, ruter handel och hantverk och klöver natur och växter. De klädda korten är monument och gestalter, och jokrarna står för det dolda, som häxan och kulverten.</p>
+<p><strong>Baksidan</strong> lockar i hyllan. Den ska vara dekorativ på avstånd och dölja något mer på nära håll, till exempel runor, vågor, rötter eller en karta. Den är Sjöhäxans signatur.</p>
+<p><strong>Kopplingar.</strong> Leken och de guidade vandringarna kan sälja varandra. Formatet kan återkomma på nya platser, som Flemingsberg, eller på teman som häxor och resor. QR-koden kan på sikt ge ljud med Jannas röst, så att varje kort blir en minivandring.</p>
+<p><a class="knapp2" href="#m-kortlek">Till kortleksmallen</a></p></div>'''}
 IMPRINTS=[
  ("forlagsbyran","Förlagsbyrån","#94A78E","Salvia · Mystery","Pågår","Utgivning och tjänster kring böcker.",
   [("Inhouse","Den egna utgivningen. Varje projekt har en egen mapp.",["Sotare!","Stockholms Erotiska Själ","Vaktmästarna","Kay Coquette"]),
@@ -90,7 +96,7 @@ for id,name,col,acc,st,desc,groups,mallar in IMPRINTS:
     gh="".join(f'<div class="impgrp"><h3>{g}</h3>{f"<p>{d}</p>" if d else ""}<ul>{"".join((f'<li><a class="plink" href="#p-{slug(x)}">{x}</a></li>' if x in projs else f"<li>{x}</li>") for x in xs)}</ul></div>' for g,d,xs in groups)
     projs=PROJEKT.get(id,[])
     for pr in projs:
-        sections["p-"+slug(pr)]=f'''<div style="--acc:{col}"><p class="order"><a href="#{id}" class="crumb">{name.upper()}</a> · PROJEKT</p><h1 class="imph1">{pr}</h1><p class="lead">Projektets mapp. Här samlas scorecard, grafik och mallar för projektet.</p>
+        sections["p-"+slug(pr)]=f'''<div style="--acc:{col}"><p class="order"><a href="#{id}" class="crumb">{name.upper()}</a> · PROJEKT</p><h1 class="imph1">{pr}</h1><p class="lead">Projektets mapp. Här samlas scorecard, grafik och mallar för projektet.</p>{PINFO.get(slug(pr),"")}
 <div class="impgrps"><div class="impgrp"><h3>Scorecard</h3><p>Verkets själ: idealläsare, ton, grafisk profil med mera.</p><p><a class="knapp2" href="mallar/sjohaxan-scorecard.docx" download>Ladda ner mallen</a></p></div>
 <div class="impgrp"><h3>Grafik</h3><p>Accentfärg, mönster, symboler och omslag.</p><p class="tomt">Tomt än</p></div>
 <div class="impgrp"><h3>Mallar</h3><p>Projektets egna versioner av Sjöhäxans mallar.</p><p class="tomt">Tomt än</p></div>
@@ -133,6 +139,33 @@ OM_HTML=f'''{iframe("Cover",300)}
 '''
 ANT_HTML=f'''{iframe("Antagning",560)}<div class="text">{guide.get("Antagningen","")}</div>
 '''
+stlbl_plan='<span class="badge plan">Idéskiss</span>'
+def kort_fram():
+    W,H,b=63,88,3; sc=3
+    z=f'<svg viewBox="{-b-2} {-b-2} {W+2*b+4} {H+2*b+4}" width="{(W+2*b+4)*sc}" height="{(H+2*b+4)*sc}" font-family="Karla,Arial" >'
+    z+=f'<rect x="{-b}" y="{-b}" width="{W+2*b}" height="{H+2*b}" fill="#B24B2B" fill-opacity=".15"/>'
+    z+=f'<rect width="{W}" height="{H}" rx="3.5" fill="#EFEADD" stroke="#17313E" stroke-width=".4"/>'
+    z+=f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="none" stroke="#94A78E" stroke-width=".3" stroke-dasharray="1.2 .8"/>'
+    z+=f'<rect x="9" y="12" width="{W-18}" height="46" fill="#94A78E" fill-opacity=".45"/><text x="{W/2}" y="36" font-size="3.4" text-anchor="middle" fill="#17313E">Foto (detalj)</text>'
+    z+=f'<text x="6" y="10" font-size="5" fill="#17313E" font-family="Bodoni Moda,Georgia">K</text><text x="6" y="14.5" font-size="3.6" fill="#B24B2B">♠</text>'
+    z+=f'<text x="9" y="64" font-size="3.4" fill="#17313E" font-family="Bodoni Moda,Georgia">Lejonen vid slottet</text><text x="9" y="68.5" font-size="2.3" fill="#4A6A7C">MAKT OCH STEN</text>'
+    z+=f'<rect x="{W-20}" y="{H-20}" width="14" height="14" fill="#17313E"/><text x="{W-13}" y="{H-12}" font-size="2.6" text-anchor="middle" fill="#E9F1F2">QR</text>'
+    return z+'</svg>'
+def kort_bak():
+    W,H,b=63,88,3; sc=3; t=10.5
+    z=f'<svg viewBox="{-b-2} {-b-2} {W+2*b+4} {H+2*b+4}" width="{(W+2*b+4)*sc}" height="{(H+2*b+4)*sc}"><defs><clipPath id="kc"><rect width="{W}" height="{H}" rx="3.5"/></clipPath>'
+    z+=f'<pattern id="bricka" width="{t}" height="{t}" patternUnits="userSpaceOnUse"><rect width="{t}" height="{t}" fill="#17313E"/>'
+    for cx,cy in [(0,0),(t,0),(0,t),(t,t)]:
+        z+=f'<circle cx="{cx}" cy="{cy}" r="{t/2}" fill="none" stroke="#94A78E" stroke-width=".35"/><circle cx="{cx}" cy="{cy}" r="{t/4}" fill="none" stroke="#B24B2B" stroke-width=".3"/>'
+    z+=f'<circle cx="{t/2}" cy="{t/2}" r=".8" fill="#D7EEF4"/></pattern></defs>'
+    z+=f'<rect x="{-b}" y="{-b}" width="{W+2*b}" height="{H+2*b}" fill="#B24B2B" fill-opacity=".15"/>'
+    z+=f'<g clip-path="url(#kc)"><rect x="{-b}" y="{-b}" width="{W+2*b}" height="{H+2*b}" fill="url(#bricka)"/><rect x="5" y="5" width="{W-10}" height="{H-10}" fill="none" stroke="#B24B2B" stroke-width=".5"/></g>'
+    z+=f'<rect width="{W}" height="{H}" rx="3.5" fill="none" stroke="#17313E" stroke-width=".4"/>'
+    return z+'</svg>'
+KORT_HTML=f'''<h2>Kortets delar</h2><div class="kortpar"><figure>{kort_fram()}<figcaption><strong>Framsida</strong><small>Hörnindex, fotot som detalj, titel och tema, QR-yta 14 × 14 mm nere till höger. Text inom 4 mm från kanten.</small></figcaption></figure><figure>{kort_bak()}<figcaption><strong>Baksida</strong><small>Mönsterbrickan: kvartscirklar i hörnen bildar hela blommor där fyra brickor möts. Dekorativ på avstånd, något dolt på nära håll. Samma bricka i alla lekar, accentfärgen byts.</small></figcaption></figure></div>
+<p class="dampad" style="font-size:14px">Kopparfärgad kant: 3 mm utfall för tryck. Hörnradie 3,5 mm. Baksidan är en skiss tills Jannas egen bricka finns.</p>
+<h2>Exempel: Seawitch Cards {stlbl_plan}</h2><p>Stockholms dolda lek (arbetsnamn), i projektet <a class="plink" href="#p-mystical-stockholm">Mystical Stockholm</a>. 52 kort och 2 jokrar.</p>
+<table class="mini vanster"><tr><th>Färg</th><th>Tema</th></tr><tr><td>♠ Spader</td><td>Makt och sten</td></tr><tr><td>♥ Hjärter</td><td>Mat och folkliv</td></tr><tr><td>♦ Ruter</td><td>Handel och hantverk</td></tr><tr><td>♣ Klöver</td><td>Natur och växter</td></tr><tr><td>Klädda kort</td><td>Monument och gestalter, till exempel Stockholms slott som spader kung</td></tr><tr><td>Jokrar</td><td>Det dolda, till exempel häxan och kulverten</td></tr></table>'''
 SOME={
  "substack":[("Delningsbild","1200 × 630 px",1200,630,(0,0,0,0),"Rubrik i mitten, läsbar i liten storlek."),("Mejlbanner","1100 × 220 px",1100,220,(0,0,0,0),"Ordbilden centrerad."),("Publikationslogga","256 × 256 px",256,256,(0,0,0,0),"Märket, transparent bakgrund."),("Ordbild","1344 × 256 px",1344,256,(0,0,0,0),"Namnet ska gå att läsa när det krymps."),("Omslagsbild","600 × 600 px",600,600,(0,0,0,0),"Mönsterbrickan med accentfärg.")],
  "linkedin":[("Inlägg stående","1080 × 1350 px",1080,1350,(0,0,0,0),"Bästa formatet i flödet."),("Inlägg kvadrat","1080 × 1080 px",1080,1080,(0,0,0,0),""),("Profilbanner","1584 × 396 px",1584,396,(0,0,0,500),"Profilbilden täcker nedre vänstra delen. Ingen logga i bannern."),("Profilbild","400 × 400 px",400,400,(0,0,0,0),"Märket eller porträtt.")],
@@ -155,7 +188,7 @@ SOME_HTML='<h2>Kanaler</h2><div class="cards">'+"".join(f'<a class="card" href="
 MT=[
  ("scorecard","Scorecard","live","Gemensam mall för alla projekt: verkets själ i sju frågor.",["Svenska och engelska","Word, A4"],["Alla projekt och imprints"],SC_HTML),
  ("layoutgrid","Layoutgrid","pagar","Grid, satsytor och marginaler för tryck och inlägg. Grunden som alla andra mallar står på.",["A4 omslag och inlaga","A5 flygblad","A3 affisch","A4 liggande","Inlägg 4:5","Story 9:16"],["Alla mallar"],LAY_HTML),
- ("kortlek","Kortlek","plan","Lekar med återkommande baksida. Samma mönster, olika färg per lek.",["Pokerformat 63 × 88 mm","Tarotformat 70 × 120 mm","Miniformat 44 × 63 mm","Baksida: mönsterbrickan, accentfärg per lek","Framsida: bild, namn, nummer"],["Mystical Stockholm","Mystical Flemingsberg","Yggdrasil"],""),
+ ("kortlek","Kortlek","pagar","Lekar med återkommande baksida. Samma mönster, olika färg per lek. Formatet kan återkomma på nya platser och teman.",["Pokerformat 63 × 88 mm, 52 kort + 2 jokrar","Tarotformat 70 × 120 mm","Miniformat 44 × 63 mm","Baksida: mönsterbrickan, accentfärg per lek","Framsida: foto, index, titel, tema och QR-kod till sjohaxan.se"],["Mystical Stockholm","Mystical Flemingsberg","Yggdrasil"],KORT_HTML),
  ("bokinlaga","Bokinlaga","plan","Prosa. Samma ryggrad i alla böcker: typografi, marginaler, kapitelstart och förlagsnamn.",["Format bestäms med tryckeriet (till exempel Publit)","Kapitelstart","Försättsblad och titelsida","Tryckort och kolofon"],["Sotare!","Stockholms Erotiska Själ","Vaktmästarna","Kay Coquette"],""),
  ("bokomslag","Bokomslag","plan","Fram, rygg och bak. Accentfärg och textur per bok, förlagets namn på samma plats.",["Framsida","Rygg (bredd efter sidantal)","Baksida med baksidestext"],["Sotare!","Stockholms Erotiska Själ","Vaktmästarna","Kay Coquette"],""),
  ("fotobok","Fotobok","plan","Bild i centrum: helsida, bild med bildtext och uppslag.",["Helsidesbild","Bild + bildtext","Uppslag"],["Mystical Stockholm","Sotare!"],""),
@@ -172,6 +205,7 @@ MT=[
  ("omslag-forlagsbyran","Omslag Förlagsbyrån","live","Titelkort för Förlagsbyrån i webb och film.",["960 × 300"],["Förlagsbyrån"],OM_HTML),
  ("guidade-turer","Guidade turer","plan","Material till turerna: karta, program och biljett.",["Karta","Program","Biljett"],["Mystical Stockholm","Mystical Flemingsberg"],""),
 ]
+stlbl_plan='<span class="badge plan">Idéskiss</span>'
 stlbl={"live":status["live"],"pagar":status["pagar"],"plan":'<span class="badge plan">Planerad</span>'}
 def mallkort(sl,n,st,d,var,anv,h):
     return f'<a class="card mk" href="#m-{sl}"><div class="ctop"><span class="cic">{ic("tmpl")}</span>{stlbl[st]}</div><h3>{n}</h3><p>{d}</p><div class="cfoot"><strong>{len(var)} varianter</strong>{ic("arrow","arr")}</div></a>'
