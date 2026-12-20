@@ -44,16 +44,19 @@ MALLAR=[("Bokinlaga","prosa"),("Fotobok","helsida, bild + bildtext, uppslag"),("
 VANTAR=[("Häxhattsloggan","Sjöhäxan / Communications"),("Badgen med oljekannan","och juli-skisserna: Kronflamman, Spiran, Förlagssigillet"),("Ikonskisser för hand","bläckfisken i rörelse, sjöhäxan som drar på munnen")]
 IMPRINTS=[
  ("forlagsbyran","Förlagsbyrån","#94A78E","Salvia · Mystery","Pågår","Utgivning och tjänster kring böcker.",
-  [("Inhouse","Den egna utgivningen.",["Sotare!","Stockholms Erotiska Själ","Fler titlar"]),
+  [("Inhouse","Den egna utgivningen. Varje projekt har en egen mapp.",["Sotare!","Stockholms Erotiska Själ","Vaktmästarna","Kay Coquette"]),
    ("Tjänster","Bokcoaching och spökskrivning, med antagning.",["Bokcoaching (bläckfisken, åtta armar)","Spökskrivare: Du berättar, jag skriver"])],
   ["Bokinlaga (prosa)","Fotobok","Omslag: fram, rygg, bak","PR-film","Lektionsmaterial","Coachingblad (ABCD)","Funnel för bokcoaching","Antagningskort"]),
  ("mystical-travels","Mystical Travels","#5E86A0","Stålblå · förslag","Planerad","Det esoteriska skrivandet och Stockholms mystik.",
-  [("Skrivande","Esoteriska texter.",["Substack-poster"]),("Lekar","Kort att hålla i handen.",["Tarotlekar","Kortlekar över Stockholm"]),("Upplevelser","",["Guidade turer"])],
+  [("Projekt","Varje projekt har en egen mapp.",["Mystical Stockholm","Mystical Flemingsberg","Yggdrasil"]),("Format","Esoteriska texter, lekar och upplevelser.",["Substack-poster","Tarotlekar och kortlekar","Guidade turer"])],
   ["Substack-post och omslagsbild","Kortlek: format, baksida, mönster","Tarotkort","Vykort","Reel- och inläggskort","Guidade turer"]),
  ("healing","Healing","#8FBFD0","Isblå · Loves","Senare","Massage och läkning. Vi fokuserar på den sist.",
   [("Behandlingar","",["Massage"])],
   ["Bokningssida","Prislista","Presentkort"]),
 ]
+import unicodedata
+def slug(t): return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',t.lower()).encode('ascii','ignore').decode()).strip('-')
+PROJEKT={"forlagsbyran":["Sotare!","Stockholms Erotiska Själ","Vaktmästarna","Kay Coquette"],"mystical-travels":["Mystical Stockholm","Mystical Flemingsberg","Yggdrasil"]}
 cards = [
  ("guide","guide","Varumärkesguide","Färger, loggor, typografi, röst och ton, och regler för hur allt används.","9 färger, skarp och pastell · 3 typsnitt","Blue Flame, de tre faserna, mönsterprincipen och öppna frågor."),
  ("karaktarer","char","Karaktärer","Bläckfisken och Sjöhäxan: märke, lägen, uttryck och delar för dockanimation.","1 karaktär · 3 lägen","Ny figur där Sjöhäxan och bläckfisken slås ihop är på skissbordet. Janna skannar in delarna."),
@@ -73,7 +76,15 @@ def imp_card(id,name,col,acc,st,desc,groups,mallar):
     return f'<a class="imp" href="#{id}" style="--acc:{col}"><span class="impbar"></span><h3>{name}</h3><p>{desc}</p><span class="order">{acc} · {st}</span></a>'
 arkitektur = f'''<div class="ark"><div class="arktop"><span class="order">PARAPLY</span><strong>Sjöhäxan Communications</strong></div><div class="imps">{"".join(imp_card(*i) for i in IMPRINTS)}</div></div>'''
 for id,name,col,acc,st,desc,groups,mallar in IMPRINTS:
-    gh="".join(f'<div class="impgrp"><h3>{g}</h3>{f"<p>{d}</p>" if d else ""}<ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for g,d,xs in groups)
+    projs=PROJEKT.get(id,[])
+    gh="".join(f'<div class="impgrp"><h3>{g}</h3>{f"<p>{d}</p>" if d else ""}<ul>{"".join((f'<li><a class="plink" href="#p-{slug(x)}">{x}</a></li>' if x in projs else f"<li>{x}</li>") for x in xs)}</ul></div>' for g,d,xs in groups)
+    projs=PROJEKT.get(id,[])
+    for pr in projs:
+        sections["p-"+slug(pr)]=f'''<div style="--acc:{col}"><p class="order"><a href="#{id}" class="crumb">{name.upper()}</a> · PROJEKT</p><h1 class="imph1">{pr}</h1><p class="lead">Projektets mapp. Här samlas scorecard, grafik och mallar för projektet.</p>
+<div class="impgrps"><div class="impgrp"><h3>Scorecard</h3><p>Verkets själ: idealläsare, ton, grafisk profil med mera.</p><p><a class="knapp2" href="mallar/sjohaxan-scorecard.docx" download>Ladda ner mallen</a></p></div>
+<div class="impgrp"><h3>Grafik</h3><p>Accentfärg, mönster, symboler och omslag.</p><p class="tomt">Tomt än</p></div>
+<div class="impgrp"><h3>Mallar</h3><p>Projektets egna versioner av Sjöhäxans mallar.</p><p class="tomt">Tomt än</p></div>
+<div class="impgrp"><h3>Filer</h3><p>Skisser, bilder och manusutdrag.</p><p class="tomt">Tomt än</p></div></div></div>'''
     sections[id]=f'''<div style="--acc:{col}"><p class="order">SJÖHÄXAN COMMUNICATIONS · IMPRINT</p><h1 class="imph1">{name}</h1><p class="lead">{desc}</p>
 <div class="accent"><span></span><div><strong>Accentfärg: {acc}</strong><p>Samma ryggrad som resten av Sjöhäxan: typografi, marginaler och avsändare. Accenten skiljer imprinten åt.</p></div></div>
 <h2>Innehåll</h2><div class="impgrps">{gh}</div>
@@ -115,7 +126,7 @@ files = [("Loggor",[(f"assets/Logos/{n}.svg",n) for n in logos]),("Ikoner",[(f"a
 sections["nedladdningar"] = '<h1>Nedladdningar</h1><p class="lead">Allt är utkast tills det märks Godkänd.</p>'+"".join(f'<h2>{g}</h2><ul class="files">'+"".join(f'<li><a href="{p}" download>{ic("down","ic sm")}{n}</a></li>' for p,n in fs)+'</ul>' for g,fs in files)
 
 navhtml = "".join(f'<a href="#{id}" data-s="{id}">{ic(k)}<span>{t}</span>{"<i></i>" if s=="pagar" else ""}</a>' for id,k,t,s in nav)
-navhtml += '<p class="navrub">IMPRINTS</p>' + "".join(f'<a href="#{i[0]}" data-s="{i[0]}"><span class="dot" style="background:{i[2]}"></span><span>{i[1]}</span></a>' for i in IMPRINTS)
+navhtml += '<p class="navrub">IMPRINTS</p>' + "".join(f'<a href="#{i[0]}" data-s="{i[0]}"><span class="dot" style="background:{i[2]}"></span><span>{i[1]}</span></a>'+"".join(f'<a class="sub" href="#p-{slug(pr)}" data-s="p-{slug(pr)}"><span>{pr}</span></a>' for pr in PROJEKT.get(i[0],[])) for i in IMPRINTS)
 navhtml = navhtml.replace('</a><a href="#guide"','</a><p class="navrub">SEKTIONER</p><a href="#guide"',1)
 body = "".join(f'<section id="s-{k}" hidden>{v}</section>' for k,v in sections.items())
 
