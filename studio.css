@@ -138,7 +138,7 @@ nav a.on .dot{outline:1px solid var(--blacket)}
 @media (max-width:860px){.band:not(.fas){flex-wrap:wrap}.bcol{flex:0 0 33.33%}.bandlbl{flex-wrap:wrap}.bandlbl>div{flex:0 0 33.33%;margin-bottom:8px}.band.fas{flex-direction:column}.band.tok .tcol{flex:0 0 25%}.bandlbl.tok>div{flex:0 0 25%}}
 nav a.sub{padding:5px var(--steg-4) 5px 64px;font-size:14px;color:var(--text-dampad)}
 nav a.sub.on{color:var(--blacket)}
-.plink{color:var(--text);text-decoration:none;border-bottom:1px solid var(--acc)}
+.plink{color:var(--text);text-decoration:none;border-bottom:1px solid var(--acc,var(--salvia))}
 .plink:hover{color:var(--acc)}
 .crumb{color:inherit;text-decoration:none}
 .tomt{font-family:var(--font-order);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dampad);border:1px dashed var(--linje);padding:8px 12px;display:inline-block}

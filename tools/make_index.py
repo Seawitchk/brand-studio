@@ -71,7 +71,7 @@ cards = [
  ("guide","guide","Varumärkesguide","Färger, loggor, typografi, röst och ton, och regler för hur allt används.","9 färger, skarp och pastell · 3 typsnitt","Blue Flame, de tre faserna, mönsterprincipen och öppna frågor."),
  ("karaktarer","char","Karaktärer","Bläckfisken och Sjöhäxan: märke, lägen, uttryck och delar för dockanimation.","1 karaktär · 3 lägen","Ny figur där Sjöhäxan och bläckfisken slås ihop är på skissbordet. Janna skannar in delarna."),
  ("tillgangar","asset","Tillgångar","Alla loggor och bilder med format och användning.",f"{len(logos)} loggor · 3 väntar","Häxhattsloggan, badgen och handskisserna väntar på uppladdning."),
- ("mallar","tmpl","Mallar","Grundmall plus accent: bokinlaga, fotobok, omslag, kortlekar, vykort, inläggskort och coachingblad.","3 klara · 7 layoutgrid","Scorecard, omslag och antagningskort finns. Bokmallarna byggs en i taget."),
+ ("mallar","tmpl","Mallar","Grundmall plus accent: bokinlaga, fotobok, omslag, kortlekar, vykort, inläggskort och coachingblad.","14 mallar · 4 klara","Varje mall är ett eget litet projekt med varianter och storlekar."),
  ("filmer","film","Filmer","PR-filmen om processen och antagningen: animerad version och manus.","1 film · 64 s","Animerad förhandsvisning finns. Inspelad version med röst kommer."),
  ("nedladdningar","down","Nedladdningar","Färdiga filer i rätt format: SVG, färgkoder och tokens.",f"{len(logos)+len(icons)*2+2} filer","Loggor, ikoner, tokens.css och tokens.json."),
 ]
@@ -123,14 +123,45 @@ sections["tillgangar"] = f'''<h1>Tillgångar</h1><p class="lead">Loggor och bild
 <h2>Väntar på uppladdning</h2><table class="mini">{"".join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in VANTAR)}</table>
 <h2>Filmbild</h2><img class="still" src="film-stillbild.png" alt="Stillbild ur PR-filmen">'''
 sections["ikoner"] = f'''<h1>Ikonbibliotek</h1><p class="lead">Åtta linjeikoner, en per arm.</p><div class="grid">{"".join(itile(n) for n in icons)}</div><div class="text">{guide.get("Ikoner","")}</div>'''
-sections["mallar"] = f'''<h1>Mallar</h1><p class="lead">Färdiga format att utgå från.</p>
-<h2>Scorecard {status["live"]}</h2><div class="docmall"><img src="mallar/scorecard-forhand-1.png" alt="Scorecard, första sidan"><div><p><strong>Gemensam mall för alla projekt och imprints.</strong> Sju frågor om verkets själ: idealläsaren, ton, grafisk profil, kreativ konstellation, mötesplatser, spridning och kreativ näring. Flätan i koppar löper längs vänsterkanten på varje sida.</p><p class="dampad">Word-fil, A4. Typsnitt: Bodoni Moda och Karla (gratis från Google Fonts).</p><p><a class="knapp" href="mallar/sjohaxan-scorecard.docx" download>Ladda ner (svenska)</a> <a class="knapp2" href="mallar/sjohaxan-scorecard-en.docx" download>English</a></p></div></div>
-<h2>Layoutmallar {status["pagar"]}</h2><p class="lead">Gridet för allt tryck och alla inlägg. Strukturen är lånad från Stockholms stads varumärkesmanual: 14 kolumner på omslag, 6 spalter i inlagan, 6 rader och loggan i ett hörn. Formen är Sjöhäxans, med flätan i yttermarginalen.</p>
+SC_HTML=f'''<div class="docmall"><img src="mallar/scorecard-forhand-1.png" alt="Scorecard, första sidan"><div><p><strong>Gemensam mall för alla projekt och imprints.</strong> Sju frågor om verkets själ: idealläsaren, ton, grafisk profil, kreativ konstellation, mötesplatser, spridning och kreativ näring. Flätan i koppar löper längs vänsterkanten på varje sida.</p><p class="dampad">Word-fil, A4. Typsnitt: Bodoni Moda och Karla (gratis från Google Fonts).</p><p><a class="knapp" href="mallar/sjohaxan-scorecard.docx" download>Ladda ner (svenska)</a> <a class="knapp2" href="mallar/sjohaxan-scorecard-en.docx" download>English</a></p></div></div>
+'''
+LAY_HTML=f'''<p class="lead">Gridet för allt tryck och alla inlägg. Strukturen är lånad från Stockholms stads varumärkesmanual: 14 kolumner på omslag, 6 spalter i inlagan, 6 rader och loggan i ett hörn. Formen är Sjöhäxans, med flätan i yttermarginalen.</p>
 <div class="layouts">{"".join(layout_card(f) for f in LAYOUTS)}</div>
 <div class="text"><h3>Regler</h3><ul><li><strong>Rubriken</strong> står en sjättedel ner på omslaget, alltså på första raden.</li><li><strong>Loggan</strong> står alltid i ett hörn, oftast uppe till höger. Står rubriken i nedre tredjedelen flyttas loggan upp till vänster. Frizonen är minst halva loggans bredd, även mot kanten. Minsta bredd är 25 mm.</li><li><strong>Text</strong> läggs aldrig över alla sex spalter. Brödtext löper över fyra eller fem spalter, och den sjätte blir bildspalt eller marginalia.</li><li><strong>Brödtext:</strong> Karla 11/13,5 pt i en spalt. 10/12 pt när sidan har bildspalt.</li><li><strong>Bilder</strong> placeras fritt men följer gridet.</li><li><strong>Flätan</strong> löper i yttermarginalen och aldrig in i satsytan.</li><li><strong>Inlägg:</strong> loggan ligger inte i omslagsbilder, eftersom de beskärs olika i mobil och dator. Profilbilden bär märket. Håll text inom satsytan i stories, utanför de kopparmarkerade zonerna.</li></ul></div>
-<h2>Omslag {status["live"]}</h2>{iframe("Cover",300)}
-<h2>Antagningskortet {status["live"]}</h2>{iframe("Antagning",560)}<div class="text">{guide.get("Antagningen","")}</div>
-<h2>Mallar som ska finnas</h2><table class="mini">{"".join(f'<tr><td>{m}</td><td>{d}</td><td><span class="badge plan">Planerad</span></td></tr>' for m,d in MALLAR)}</table>'''
+'''
+OM_HTML=f'''{iframe("Cover",300)}
+'''
+ANT_HTML=f'''{iframe("Antagning",560)}<div class="text">{guide.get("Antagningen","")}</div>
+'''
+MT=[
+ ("scorecard","Scorecard","live","Gemensam mall för alla projekt: verkets själ i sju frågor.",["Svenska och engelska","Word, A4"],["Alla projekt och imprints"],SC_HTML),
+ ("layoutgrid","Layoutgrid","pagar","Grid, satsytor och marginaler för tryck och inlägg. Grunden som alla andra mallar står på.",["A4 omslag och inlaga","A5 flygblad","A3 affisch","A4 liggande","Inlägg 4:5","Story 9:16"],["Alla mallar"],LAY_HTML),
+ ("kortlek","Kortlek","plan","Lekar med återkommande baksida. Samma mönster, olika färg per lek.",["Pokerformat 63 × 88 mm","Tarotformat 70 × 120 mm","Miniformat 44 × 63 mm","Baksida: mönsterbrickan, accentfärg per lek","Framsida: bild, namn, nummer"],["Mystical Stockholm","Mystical Flemingsberg","Yggdrasil"],""),
+ ("bokinlaga","Bokinlaga","plan","Prosa. Samma ryggrad i alla böcker: typografi, marginaler, kapitelstart och förlagsnamn.",["Format bestäms med tryckeriet (till exempel Publit)","Kapitelstart","Försättsblad och titelsida","Tryckort och kolofon"],["Sotare!","Stockholms Erotiska Själ","Vaktmästarna","Kay Coquette"],""),
+ ("bokomslag","Bokomslag","plan","Fram, rygg och bak. Accentfärg och textur per bok, förlagets namn på samma plats.",["Framsida","Rygg (bredd efter sidantal)","Baksida med baksidestext"],["Sotare!","Stockholms Erotiska Själ","Vaktmästarna","Kay Coquette"],""),
+ ("fotobok","Fotobok","plan","Bild i centrum: helsida, bild med bildtext och uppslag.",["Helsidesbild","Bild + bildtext","Uppslag"],["Mystical Stockholm","Sotare!"],""),
+ ("vykort","Vykort","plan","A6 med bild eller mönster på framsidan och skrivyta på baksidan.",["A6, 148 × 105 mm","Stående och liggande"],["Mystical Stockholm","Mystical Flemingsberg"],""),
+ ("inlaggskort","Reel- och inläggskort","plan","Kort för Substack, LinkedIn och Instagram. Loggan ligger inte i omslagsbilder.",["Inlägg 4:5","Story och reel 9:16","Substack-omslag"],["Alla imprints"],""),
+ ("coachingblad","Coachingblad","plan","ABCD-blad för coachingsamtal.",["A4, Word","Ifyllbart"],["Förlagsbyrån: Bokcoaching"],""),
+ ("lektionsmaterial","Lektionsmaterial","plan","Material för bokcoachingen: de åtta armarna som moduler.",["Lektionsblad","Övningar","Presentation"],["Förlagsbyrån: Bokcoaching","Spökskrivare"],""),
+ ("funnel","Funnel för bokcoaching","plan","Vägen från första kontakt till antagning.",["Landningssida","Ansökan","Antagningsbesked"],["Förlagsbyrån: Bokcoaching"],""),
+ ("antagningskort","Antagningskortet","live","Frågan, kraven och nejen, med sigillet.",["Följer temat (mörkt och ljust)"],["Förlagsbyrån: Bokcoaching"],ANT_HTML),
+ ("omslag-forlagsbyran","Omslag Förlagsbyrån","live","Titelkort för Förlagsbyrån i webb och film.",["960 × 300"],["Förlagsbyrån"],OM_HTML),
+ ("guidade-turer","Guidade turer","plan","Material till turerna: karta, program och biljett.",["Karta","Program","Biljett"],["Mystical Stockholm","Mystical Flemingsberg"],""),
+]
+stlbl={"live":status["live"],"pagar":status["pagar"],"plan":'<span class="badge plan">Planerad</span>'}
+def mallkort(sl,n,st,d,var,anv,h):
+    return f'<a class="card mk" href="#m-{sl}"><div class="ctop"><span class="cic">{ic("tmpl")}</span>{stlbl[st]}</div><h3>{n}</h3><p>{d}</p><div class="cfoot"><strong>{len(var)} varianter</strong>{ic("arrow","arr")}</div></a>'
+for _imp,_prs in PROJEKT.items():
+    for _pr in _prs:
+        _k="p-"+slug(_pr); _ms=[m for m in MT if _pr in m[5] or any(_imp_name in a for a in m[5] for _imp_name in [dict((i[0],i[1]) for i in IMPRINTS)[_imp]]) or "Alla projekt och imprints" in m[5] or "Alla imprints" in m[5]]
+        _lst="<ul>"+"".join(f'<li><a class="plink" href="#m-{m[0]}">{m[1]}</a></li>' for m in _ms)+"</ul>"
+        sections[_k]=sections[_k].replace('<h3>Mallar</h3><p>Projektets egna versioner av Sjöhäxans mallar.</p><p class="tomt">Tomt än</p>','<h3>Mallar</h3><p>Projektets egna versioner av Sjöhäxans mallar.</p>'+_lst)
+sections["mallar"] = f'''<h1>Mallar</h1><p class="lead">Varje mall är ett litet projekt. Välj en mall för att se varianter, storlekar och var den används.</p><div class="cards">{"".join(mallkort(*m) for m in MT)}</div>'''
+for sl,n,st,d,var,anv,h in MT:
+    sections["m-"+sl]=f'''<p class="order"><a href="#mallar" class="crumb">MALLAR</a> · MALL</p><h1>{n} {stlbl[st]}</h1><p class="lead">{d}</p>
+<div class="impgrps"><div class="impgrp"><h3>Varianter</h3><ul>{"".join(f"<li>{v}</li>" for v in var)}</ul></div><div class="impgrp"><h3>Används i</h3><ul>{"".join((f'<li><a class="plink" href="#p-{slug(x)}">{x}</a></li>' if x in sum(PROJEKT.values(),[]) else f"<li>{x}</li>") for x in anv)}</ul></div><div class="impgrp"><h3>Delar</h3><p>Ryggraden är gemensam: grid, typografi och avsändare. Accentfärg, mönster och storlek varierar per projekt.</p></div></div>
+{h if h else '<p class="tomt" style="margin-top:40px">Inte påbörjad</p>'}'''
 sections["filmer"] = f'''<h1>Filmer</h1><p class="lead">PR-filmen, 64 sekunder i sju scener.</p>{iframe("PrFilm",640)}<div class="text">{md("PR-filmen.md")}</div>'''
 sections["feedback"] = '''<h1>Feedback</h1><p class="lead">Kommentera och godkänn: Utkast, Granskas, Godkänd, Avvisad.</p>
 <div class="info"><strong>Inte kopplat än.</strong> Tills vidare skriver du dina kommentarer i projektet, så uppdaterar Claude sidan.</div>
@@ -139,6 +170,7 @@ files = [("Loggor",[(f"assets/Logos/{n}.svg",n) for n in logos]),("Ikoner",[(f"a
 sections["nedladdningar"] = '<h1>Nedladdningar</h1><p class="lead">Allt är utkast tills det märks Godkänd.</p>'+"".join(f'<h2>{g}</h2><ul class="files">'+"".join(f'<li><a href="{p}" download>{ic("down","ic sm")}{n}</a></li>' for p,n in fs)+'</ul>' for g,fs in files)
 
 navhtml = "".join(f'<a href="#{id}" data-s="{id}">{ic(k)}<span>{t}</span>{"<i></i>" if s=="pagar" else ""}</a>' for id,k,t,s in nav)
+navhtml = navhtml.replace('<span>Mallar</span><i></i></a>','<span>Mallar</span><i></i></a>'+"".join(f'<a class="sub" href="#m-{m[0]}" data-s="m-{m[0]}"><span>{m[1]}</span></a>' for m in MT),1)
 navhtml += '<p class="navrub">IMPRINTS</p>' + "".join(f'<a href="#{i[0]}" data-s="{i[0]}"><span class="dot" style="background:{i[2]}"></span><span>{i[1]}</span></a>'+"".join(f'<a class="sub" href="#p-{slug(pr)}" data-s="p-{slug(pr)}"><span>{pr}</span></a>' for pr in PROJEKT.get(i[0],[])) for i in IMPRINTS)
 navhtml = navhtml.replace('</a><a href="#guide"','</a><p class="navrub">SEKTIONER</p><a href="#guide"',1)
 body = "".join(f'<section id="s-{k}" hidden>{v}</section>' for k,v in sections.items())
