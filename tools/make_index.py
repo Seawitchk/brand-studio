@@ -58,7 +58,7 @@ cards = [
  ("guide","guide","Varumärkesguide","Färger, loggor, typografi, röst och ton, och regler för hur allt används.","9 färger · 3 faser · 3 typsnitt","Blue Flame, de tre faserna, mönsterprincipen och öppna frågor."),
  ("karaktarer","char","Karaktärer","Bläckfisken och Sjöhäxan: märke, lägen, uttryck och delar för dockanimation.","1 karaktär · 3 lägen","Ny figur där Sjöhäxan och bläckfisken slås ihop är på skissbordet. Janna skannar in delarna."),
  ("tillgangar","asset","Tillgångar","Alla loggor och bilder med format och användning.",f"{len(logos)} loggor · 3 väntar","Häxhattsloggan, badgen och handskisserna väntar på uppladdning."),
- ("mallar","tmpl","Mallar","Grundmall plus accent: bokinlaga, fotobok, omslag, kortlekar, vykort, inläggskort och coachingblad.","2 klara · 9 planerade","Omslag och antagningskort finns. Bokmallarna byggs en i taget."),
+ ("mallar","tmpl","Mallar","Grundmall plus accent: bokinlaga, fotobok, omslag, kortlekar, vykort, inläggskort och coachingblad.","3 klara · 9 planerade","Scorecard, omslag och antagningskort finns. Bokmallarna byggs en i taget."),
  ("filmer","film","Filmer","PR-filmen om processen och antagningen: animerad version och manus.","1 film · 64 s","Animerad förhandsvisning finns. Inspelad version med röst kommer."),
  ("nedladdningar","down","Nedladdningar","Färdiga filer i rätt format: SVG, färgkoder och tokens.",f"{len(logos)+len(icons)*2+2} filer","Loggor, ikoner, tokens.css och tokens.json."),
 ]
@@ -92,11 +92,14 @@ sections["guide"] = f'''<h1>Varumärkesguide</h1><div class="text">{intro}</div>
 sections["karaktarer"] = f'''<h1>Karaktärer</h1><p class="lead">Varumärkets figurer, deras lägen och uttryck.</p>
 <div class="char"><div class="charimg"><img src="assets/Logos/mark-glaciar.svg" alt="Bläckfisken"></div><div><h2 class="flat">Bläckfisken</h2>{status["live"]}<p>Märket. Kryper ihop, sträcker ut åtta armar och skjuter iväg som en raket.</p><table class="mini"><tr><th>Läge</th><th>Betydelse</th></tr><tr><td>Ihopkrupen</td><td>Osäker, bär på något</td></tr><tr><td>Utsträckt</td><td>Utvecklad, åtta armar = åtta steg</td></tr><tr><td>Raketen</td><td>Iväg, boken ges vidare</td></tr></table></div></div>
 <div class="char"><div class="charimg tom">Skiss<br>kommer</div><div><h2 class="flat">Sjöhäxan</h2>{status["pagar"]}<p>Sjöhäxan och bläckfisken i en figur: sex armar som kjol, två armar fria. En sträng och magisk lärarinna som pekar med båtshaken. Delarna skannas in i lager för dockanimation, med uttryck och symboler: sjöstjärna, hjärtmussla, båtshake med ål, öronmanet.</p></div></div>'''
-sections["tillgangar"] = f'''<h1>Tillgångar</h1><p class="lead">Loggor och bilder. Välj glaciär på mörk grund, djupvatten på ljus.</p><div class="text">{guide.get("Loggor","")}</div><div class="grid">{"".join(tile(n) for n in logos)}</div>
+sections["tillgangar"] = f'''<h1>Tillgångar</h1><p class="lead">Loggor och bilder. Välj glaciär på mörk grund, djupvatten på ljus.</p>
+<h2>Sjöhäxan Communications {status["pagar"]}</h2><p class="dampad">Häxhattsloggan, utkast. Signum: den långa röda flätan.</p><div class="grid">{"".join(f'<figure class="tile {c}"><img src="assets/Sjohaxan/{n}.png" alt="{n}"><figcaption>{n}<a class="dl" href="assets/Sjohaxan/{n}.png" download>PNG</a></figcaption></figure>' for n,c in [("logga-utkast-djupvatten","light"),("logga-utkast-glaciar","dark")])}<figure class="tile light"><img src="assets/Sjohaxan/flatan.png" alt="Flätan"><figcaption>flätan<a class="dl" href="assets/Sjohaxan/flatan.png" download>PNG</a></figcaption></figure></div>
+<h2>Förlagsbyrån</h2><div class="text">{guide.get("Loggor","")}</div><div class="grid">{"".join(tile(n) for n in logos)}</div>
 <h2>Väntar på uppladdning</h2><table class="mini">{"".join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in VANTAR)}</table>
 <h2>Filmbild</h2><img class="still" src="film-stillbild.png" alt="Stillbild ur PR-filmen">'''
 sections["ikoner"] = f'''<h1>Ikonbibliotek</h1><p class="lead">Åtta linjeikoner, en per arm.</p><div class="grid">{"".join(itile(n) for n in icons)}</div><div class="text">{guide.get("Ikoner","")}</div>'''
 sections["mallar"] = f'''<h1>Mallar</h1><p class="lead">Färdiga format att utgå från.</p>
+<h2>Scorecard {status["live"]}</h2><div class="docmall"><img src="mallar/scorecard-forhand-1.png" alt="Scorecard, första sidan"><div><p><strong>Gemensam mall för alla projekt och imprints.</strong> Sju frågor om verkets själ: idealläsaren, ton, grafisk profil, kreativ konstellation, mötesplatser, spridning och kreativ näring. Flätan i koppar löper längs vänsterkanten på varje sida.</p><p class="dampad">Word-fil, A4. Typsnitt: Bodoni Moda och Karla (gratis från Google Fonts).</p><p><a class="knapp" href="mallar/sjohaxan-scorecard.docx" download>Ladda ner (svenska)</a> <a class="knapp2" href="mallar/sjohaxan-scorecard-en.docx" download>English</a></p></div></div>
 <h2>Omslag {status["live"]}</h2>{iframe("Cover",300)}
 <h2>Antagningskortet {status["live"]}</h2>{iframe("Antagning",560)}<div class="text">{guide.get("Antagningen","")}</div>
 <h2>Mallar som ska finnas</h2><table class="mini">{"".join(f'<tr><td>{m}</td><td>{d}</td><td><span class="badge plan">Planerad</span></td></tr>' for m,d in MALLAR)}</table>'''
@@ -104,7 +107,7 @@ sections["filmer"] = f'''<h1>Filmer</h1><p class="lead">PR-filmen, 64 sekunder i
 sections["feedback"] = '''<h1>Feedback</h1><p class="lead">Kommentera och godkänn: Utkast, Granskas, Godkänd, Avvisad.</p>
 <div class="info"><strong>Inte kopplat än.</strong> Tills vidare skriver du dina kommentarer i projektet, så uppdaterar Claude sidan.</div>
 <table class="mini"><tr><th>Del</th><th>Status</th></tr><tr><td>Bläckfisken (märke)</td><td>Utkast</td></tr><tr><td>Färger och typografi</td><td>Utkast</td></tr><tr><td>Åtta ikoner</td><td>Utkast</td></tr><tr><td>Antagningskortet</td><td>Utkast</td></tr><tr><td>PR-filmen</td><td>Utkast</td></tr><tr><td>Sjöhäxan (karaktär)</td><td>Skissas</td></tr></table>'''
-files = [("Loggor",[(f"assets/Logos/{n}.svg",n) for n in logos]),("Ikoner",[(f"assets/Ikoner/{n}-{v}.svg",f"{n}-{v}") for n in icons for v in ("glaciar","djupvatten")]),("Kod",[("tokens.css","tokens.css"),("tokens.json","tokens.json")])]
+files = [("Loggor",[(f"assets/Logos/{n}.svg",n) for n in logos]),("Ikoner",[(f"assets/Ikoner/{n}-{v}.svg",f"{n}-{v}") for n in icons for v in ("glaciar","djupvatten")]),("Mallar",[("mallar/sjohaxan-scorecard.docx","Scorecard (svenska).docx"),("mallar/sjohaxan-scorecard-en.docx","Scorecard (English).docx")]),("Sjöhäxan, utkast",[("assets/Sjohaxan/logga-utkast-djupvatten.png","logga-utkast-djupvatten.png"),("assets/Sjohaxan/logga-utkast-glaciar.png","logga-utkast-glaciar.png"),("assets/Sjohaxan/flatan.png","flatan.png")]),("Kod",[("tokens.css","tokens.css"),("tokens.json","tokens.json")])]
 sections["nedladdningar"] = '<h1>Nedladdningar</h1><p class="lead">Allt är utkast tills det märks Godkänd.</p>'+"".join(f'<h2>{g}</h2><ul class="files">'+"".join(f'<li><a href="{p}" download>{ic("down","ic sm")}{n}</a></li>' for p,n in fs)+'</ul>' for g,fs in files)
 
 navhtml = "".join(f'<a href="#{id}" data-s="{id}">{ic(k)}<span>{t}</span>{"<i></i>" if s=="pagar" else ""}</a>' for id,k,t,s in nav)
@@ -118,7 +121,7 @@ page = f'''<!doctype html><html lang="sv"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="studio.css">
 </head><body>
-<aside><a class="brand" href="#dashboard"><img src="assets/Logos/mark-glaciar.svg" alt=""><span><b>Sjöhäxan</b><em>Communications</em></span></a>
+<aside><a class="brand" href="#dashboard"><img src="assets/Sjohaxan/logga-utkast-glaciar.png" alt=""><span><b>Sjöhäxan</b><em>Communications</em></span></a>
 <nav>{navhtml}</nav>
 <div class="proto"><strong>Utkast v1</strong><p>Öppen länk, dold för sökmotorer. Inloggning och roller kan läggas till senare.</p></div></aside>
 <button class="meny" aria-label="Meny" onclick="document.body.classList.toggle('open')">{ic("dash")}</button>
