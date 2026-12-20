@@ -1,0 +1,110 @@
+import markdown, os, sys, re
+root = sys.argv[1]
+def md(p):
+    return markdown.markdown(open(os.path.join(root,p),encoding='utf-8').read(), extensions=['tables'])
+# split README into sections by ## heading
+readme = open(os.path.join(root,"README.md"),encoding='utf-8').read()
+parts = re.split(r'(?m)^## ', readme)
+intro = markdown.markdown(parts[0])
+guide = {p.split('\n',1)[0].strip(): markdown.markdown(p.split('\n',1)[1], extensions=['tables']) for p in parts[1:]}
+
+I = {  # simple 24px stroke icons
+ 'dash':'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
+ 'guide':'<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
+ 'char':'<circle cx="12" cy="9" r="5"/><path d="M7 14c-1 3-2 5-3 7M10 14.5 9 21M14 14.5l1 6.5M17 14c1 3 2 5 3 7"/><circle cx="12" cy="9" r="1"/>',
+ 'asset':'<rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+ 'icon':'<path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M12 12 4 7M12 12l8-5M12 12v9"/>',
+ 'tmpl':'<rect x="3" y="3" width="18" height="7"/><rect x="3" y="14" width="8" height="7"/><rect x="15" y="14" width="6" height="7"/>',
+ 'film':'<rect x="3" y="5" width="18" height="14"/><path d="M3 9h18M7 5l2 4M12 5l2 4M17 5l2 4"/>',
+ 'feed':'<path d="M4 4h12v9H8l-4 3z"/><path d="M20 9v10l-3-2h-7v-3"/>',
+ 'down':'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+ 'arrow':'<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+def ic(k,cls="ic"): return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[k]}</svg>'
+
+logos = ["mark-glaciar","mark-djupvatten","mark-koppar","lockup-glaciar","lockup-djupvatten","sigill-glaciar","sigill-djupvatten"]
+icons = sorted(f[:-12] for f in os.listdir(os.path.join(root,"assets/Ikoner")) if f.endswith("-glaciar.svg"))
+colors = [("grund","Djupvatten, sidans grund"),("blacket","Bläcket, filmens svärta"),("salvia","Salvia, förlagets färg"),("koppar","Koppar, enda värmen"),("irrbloss","Irrbloss, ljuset bakom slöjan"),("isbla","Isblå"),("lin","Lin, papper för brev"),("text","Glaciär, text")]
+hexes = dict(re.findall(r'--([a-z-]+): (#[0-9a-f]{6})', open(os.path.join(root,"tokens.css")).read().split('[data-theme="dag"]')[0]))
+def tile(n): return f'<figure class="tile {"dark" if "glaciar" in n else "light"}"><img src="assets/Logos/{n}.svg" alt="{n}"><figcaption>{n}<a class="dl" href="assets/Logos/{n}.svg" download>SVG</a></figcaption></figure>'
+def itile(n):
+    num,name=n.split('-',1); label=name.replace('-',' ').replace('rosten','rösten').replace('varfor','varför').replace('roda','röda').replace('blacket','bläcket').replace('flodet','flödet')
+    return f'<figure class="ikon"><img src="assets/Ikoner/{n}-glaciar.svg" alt=""><figcaption class="order">{num} · {label.upper()}</figcaption><span class="dls"><a href="assets/Ikoner/{n}-glaciar.svg" download>Mörk grund</a><a href="assets/Ikoner/{n}-djupvatten.svg" download>Ljus grund</a></span></figure>'
+
+nav = [("dashboard","dash","Översikt",None),("guide","guide","Varumärkesguide","live"),("karaktarer","char","Karaktärer","pagar"),
+       ("tillgangar","asset","Tillgångar","live"),("ikoner","icon","Ikonbibliotek","live"),("mallar","tmpl","Mallar","pagar"),
+       ("filmer","film","Filmer","pagar"),("feedback","feed","Feedback","pagar"),("nedladdningar","down","Nedladdningar","live")]
+status = {"live":'<span class="badge live">Live</span>',"pagar":'<span class="badge pagar">Pågår</span>'}
+
+BF=[("Djupvatten","#17313E"),("Irrbloss","#D7EEF4"),("Isblå","#8FBFD0"),("Stålblå","#5E86A0"),("Glaciärdimma","#E9F1F2"),("Tång / salvia","#94A78E"),("Lin / sand","#E4DDC8"),("Havsros","#E7A9A0"),("Koppar, flätan","#B24B2B")]
+FASER=[("Mystery · förlag","#94A78E","grön"),("Loves · friskvård","#8FBFD0","isblå"),("Strategy · ledarskap","#E7A9A0","rosa")]
+FRAGOR=["Brödtextsnitt för böckerna (Helvetica är tung i en roman)","Logoregler: varianter, frizon, minsta storlek, placering","Loggan i svart som ett sigill, eller i djupvatten och irrbloss","Kontrasttabell för paletten","Avsändarlogik för imprints och heteronymer"]
+NASTA=["Scanna in ikonskisserna och Sjöhäxan i lager","Ladda upp juli-skisserna och badgen med oljekannan","Bestäm brödtextsnitt och logoregler","Kolla Affinity innan köp","Bygga mallarna, en i taget"]
+MALLAR=[("Bokinlaga","prosa"),("Fotobok","helsida, bild + bildtext, uppslag"),("Omslag","fram, rygg, bak"),("Kortlekar","format, baksidor, återkommande mönster"),("Vykort",""),("Reel- och inläggskort",""),("Coachingblad","ABCD"),("Funnel för bokcoaching",""),("Guidade turer","")]
+VANTAR=[("Häxhattsloggan","Sjöhäxan / Communications"),("Badgen med oljekannan","och juli-skisserna: Kronflamman, Spiran, Förlagssigillet"),("Ikonskisser för hand","bläckfisken i rörelse, sjöhäxan som drar på munnen")]
+cards = [
+ ("guide","guide","Varumärkesguide","Färger, loggor, typografi, röst och ton, och regler för hur allt används.","9 färger · 3 faser · 3 typsnitt","Blue Flame, de tre faserna, mönsterprincipen och öppna frågor."),
+ ("karaktarer","char","Karaktärer","Bläckfisken och Sjöhäxan: märke, lägen, uttryck och delar för dockanimation.","1 karaktär · 3 lägen","Ny figur där Sjöhäxan och bläckfisken slås ihop är på skissbordet. Janna skannar in delarna."),
+ ("tillgangar","asset","Tillgångar","Alla loggor och bilder med format och användning.",f"{len(logos)} loggor · 3 väntar","Häxhattsloggan, badgen och handskisserna väntar på uppladdning."),
+ ("mallar","tmpl","Mallar","Grundmall plus accent: bokinlaga, fotobok, omslag, kortlekar, vykort, inläggskort och coachingblad.","2 klara · 9 planerade","Omslag och antagningskort finns. Bokmallarna byggs en i taget."),
+ ("filmer","film","Filmer","PR-filmen om processen och antagningen: animerad version och manus.","1 film · 64 s","Animerad förhandsvisning finns. Inspelad version med röst kommer."),
+ ("nedladdningar","down","Nedladdningar","Färdiga filer i rätt format: SVG, färgkoder och tokens.",f"{len(logos)+len(icons)*2+2} filer","Loggor, ikoner, tokens.css och tokens.json."),
+]
+def card(id,k,t,d,meta,note):
+    st = dict((a,s) for a,_,_,s in nav)[id]
+    return f'''<a class="card" href="#{id}"><div class="ctop"><span class="cic">{ic(k)}</span>{status[st]}</div><h3>{t}</h3><p>{d}</p><div class="cfoot"><strong>{meta}</strong>{ic("arrow","arr")}</div><p class="note">{note}</p></a>'''
+
+def iframe(c,h): return f'<iframe src="components/{c}/preview.html" style="height:{h}px" title="{c}" loading="lazy"></iframe>'
+
+sections = {}
+sections["dashboard"] = f'''<h1>Arbetsyta</h1><p class="lead">Sjöhäxan och Förlagsbyrån · utkast v1. Grunden för allt eget skapande: färdiga mallar så att det bara blir att göra.</p><div class="cards">{"".join(card(*c) for c in cards)}</div>
+<div class="panels"><div class="panel"><h3>Nästa steg</h3><ul class="check">{"".join(f"<li>{x}</li>" for x in NASTA)}</ul></div><div class="panel"><h3>Öppna frågor</h3><ul class="check q">{"".join(f"<li>{q}</li>" for q in FRAGOR)}</ul></div></div>'''
+sections["guide"] = f'''<h1>Varumärkesguide</h1><div class="text">{intro}</div>
+<h2>Färger</h2><div class="farger">{"".join(f'<div class="farg"><span style="background:var(--{c})"></span><strong>{d}</strong><code>--{c} · {hexes.get(c,"")}</code></div>' for c,d in colors)}</div>
+<h2>Hela Blue Flame-paletten</h2><div class="farger">{"".join(f'<div class="farg"><span style="background:{h}"></span><strong>{n}</strong><code>{h}</code></div>' for n,h in BF)}</div>
+<h2>De tre faserna</h2><p class="lead">The Three Phased Witch. Kan bli accentfärgerna i mallarna.</p><div class="farger">{"".join(f'<div class="farg"><span style="background:{h}"></span><strong>{n}</strong><code>{d}</code></div>' for n,h,d in FASER)}</div>
+<h2>Typografi</h2><div class="typo"><p class="display-l">Bodoni Moda · Slöjan</p><p class="brod">Karla för all löptext. En tanke per mening. Hellre en fråga än ett påstående.</p><p class="order-stor">IBM PLEX MONO · ORDERN</p></div>
+{"".join(f'<h2>{h}</h2><div class="text">{b}</div>' for h,b in guide.items() if h not in ("Antagningen","Film"))}
+<h2>Principer</h2><div class="text"><p><strong>Grundmall plus accent.</strong> Samma ryggrad i allt: typografi, marginaler, förlagsnamnets placering och bildbeskärning. Varje berättelse eller lek får en egen accentfärg eller textur ur paletten. Böckerna blir syskon, inte kopior.</p><p><strong>Mönsterprincipen.</strong> En modul i flera skalor, inspirerad av girih-kakel i Isfahan och livets blomma. En bricka med kvartscirklar i hörnen bildar hela blommor där fyra brickor möts. Samma bricka blir kortbaksida, försättsblad, vägg och reel-bakgrund. Variera med mittsymbol per serie, accentfärg per lek eller bok, och ram eller ingen ram. Modulen blir starkast om den kommer ur Jannas egna skisser.</p><p><strong>Mönstret som signatur.</strong> Det knyter ihop kronbladen, kvadraten och livets blomma och kan bära profilen utan att loggan behövs överallt.</p><p><strong>Brand soul: kvicksilvrig.</strong> Lås inte fast den. Det enda som är låst är loggans regler.</p><p><strong>Avsändare.</strong> Sjöhäxan är paraplyet. Förlagsbyrån, imprints och heteronymer bär Sjöhäxan som avsändare.</p></div>
+<h2>Öppna frågor</h2><ul class="kommer">{"".join(f"<li>{q}</li>" for q in FRAGOR)}</ul>'''
+sections["karaktarer"] = f'''<h1>Karaktärer</h1><p class="lead">Varumärkets figurer, deras lägen och uttryck.</p>
+<div class="char"><div class="charimg"><img src="assets/Logos/mark-glaciar.svg" alt="Bläckfisken"></div><div><h2 class="flat">Bläckfisken</h2>{status["live"]}<p>Märket. Kryper ihop, sträcker ut åtta armar och skjuter iväg som en raket.</p><table class="mini"><tr><th>Läge</th><th>Betydelse</th></tr><tr><td>Ihopkrupen</td><td>Osäker, bär på något</td></tr><tr><td>Utsträckt</td><td>Utvecklad, åtta armar = åtta steg</td></tr><tr><td>Raketen</td><td>Iväg, boken ges vidare</td></tr></table></div></div>
+<div class="char"><div class="charimg tom">Skiss<br>kommer</div><div><h2 class="flat">Sjöhäxan</h2>{status["pagar"]}<p>Sjöhäxan och bläckfisken i en figur: sex armar som kjol, två armar fria. En sträng och magisk lärarinna som pekar med båtshaken. Delarna skannas in i lager för dockanimation, med uttryck och symboler: sjöstjärna, hjärtmussla, båtshake med ål, öronmanet.</p></div></div>'''
+sections["tillgangar"] = f'''<h1>Tillgångar</h1><p class="lead">Loggor och bilder. Välj glaciär på mörk grund, djupvatten på ljus.</p><div class="text">{guide.get("Loggor","")}</div><div class="grid">{"".join(tile(n) for n in logos)}</div>
+<h2>Väntar på uppladdning</h2><table class="mini">{"".join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in VANTAR)}</table>
+<h2>Filmbild</h2><img class="still" src="film-stillbild.png" alt="Stillbild ur PR-filmen">'''
+sections["ikoner"] = f'''<h1>Ikonbibliotek</h1><p class="lead">Åtta linjeikoner, en per arm.</p><div class="grid">{"".join(itile(n) for n in icons)}</div><div class="text">{guide.get("Ikoner","")}</div>'''
+sections["mallar"] = f'''<h1>Mallar</h1><p class="lead">Färdiga format att utgå från.</p>
+<h2>Omslag {status["live"]}</h2>{iframe("Cover",300)}
+<h2>Antagningskortet {status["live"]}</h2>{iframe("Antagning",560)}<div class="text">{guide.get("Antagningen","")}</div>
+<h2>Mallar som ska finnas</h2><table class="mini">{"".join(f'<tr><td>{m}</td><td>{d}</td><td><span class="badge plan">Planerad</span></td></tr>' for m,d in MALLAR)}</table>'''
+sections["filmer"] = f'''<h1>Filmer</h1><p class="lead">PR-filmen, 64 sekunder i sju scener.</p>{iframe("PrFilm",640)}<div class="text">{md("PR-filmen.md")}</div>'''
+sections["feedback"] = '''<h1>Feedback</h1><p class="lead">Kommentera och godkänn: Utkast, Granskas, Godkänd, Avvisad.</p>
+<div class="info"><strong>Inte kopplat än.</strong> Tills vidare skriver du dina kommentarer i projektet, så uppdaterar Claude sidan.</div>
+<table class="mini"><tr><th>Del</th><th>Status</th></tr><tr><td>Bläckfisken (märke)</td><td>Utkast</td></tr><tr><td>Färger och typografi</td><td>Utkast</td></tr><tr><td>Åtta ikoner</td><td>Utkast</td></tr><tr><td>Antagningskortet</td><td>Utkast</td></tr><tr><td>PR-filmen</td><td>Utkast</td></tr><tr><td>Sjöhäxan (karaktär)</td><td>Skissas</td></tr></table>'''
+files = [("Loggor",[(f"assets/Logos/{n}.svg",n) for n in logos]),("Ikoner",[(f"assets/Ikoner/{n}-{v}.svg",f"{n}-{v}") for n in icons for v in ("glaciar","djupvatten")]),("Kod",[("tokens.css","tokens.css"),("tokens.json","tokens.json")])]
+sections["nedladdningar"] = '<h1>Nedladdningar</h1><p class="lead">Allt är utkast tills det märks Godkänd.</p>'+"".join(f'<h2>{g}</h2><ul class="files">'+"".join(f'<li><a href="{p}" download>{ic("down","ic sm")}{n}</a></li>' for p,n in fs)+'</ul>' for g,fs in files)
+
+navhtml = "".join(f'<a href="#{id}" data-s="{id}">{ic(k)}<span>{t}</span>{"<i></i>" if s=="pagar" else ""}</a>' for id,k,t,s in nav)
+navhtml = navhtml.replace('</a><a href="#guide"','</a><p class="navrub">SEKTIONER</p><a href="#guide"',1)
+body = "".join(f'<section id="s-{k}" hidden>{v}</section>' for k,v in sections.items())
+
+page = f'''<!doctype html><html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Sjöhäxan Förlagsbyrå · Brand studio</title><link rel="icon" href="assets/Logos/mark-koppar.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="studio.css">
+</head><body>
+<aside><a class="brand" href="#dashboard"><img src="assets/Logos/mark-glaciar.svg" alt=""><span><b>Sjöhäxan</b><em>Brand Studio</em></span></a>
+<nav>{navhtml}</nav>
+<div class="proto"><strong>Utkast v1</strong><p>Öppen länk, dold för sökmotorer. Inloggning och roller kan läggas till senare.</p></div></aside>
+<button class="meny" aria-label="Meny" onclick="document.body.classList.toggle('open')">{ic("dash")}</button>
+<main>{body}</main>
+<script>
+function show(){{var s=(location.hash||'#dashboard').slice(1);if(!document.getElementById('s-'+s))s='dashboard';
+document.querySelectorAll('main section').forEach(function(e){{e.hidden=e.id!=='s-'+s}});
+document.querySelectorAll('nav a').forEach(function(a){{a.classList.toggle('on',a.dataset.s===s)}});
+document.body.classList.remove('open');window.scrollTo(0,0)}}
+addEventListener('hashchange',show);show();
+</script></body></html>'''
+open(os.path.join(root,"index.html"),"w",encoding="utf-8").write(page)
