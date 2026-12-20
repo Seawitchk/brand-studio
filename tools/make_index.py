@@ -42,6 +42,18 @@ FRAGOR=["Brödtextsnitt för böckerna (Helvetica är tung i en roman)","Logoreg
 NASTA=["Scanna in ikonskisserna och Sjöhäxan i lager","Ladda upp juli-skisserna och badgen med oljekannan","Bestäm brödtextsnitt och logoregler","Kolla Affinity innan köp","Bygga mallarna, en i taget"]
 MALLAR=[("Bokinlaga","prosa"),("Fotobok","helsida, bild + bildtext, uppslag"),("Omslag","fram, rygg, bak"),("Kortlekar","format, baksidor, återkommande mönster"),("Vykort",""),("Reel- och inläggskort",""),("Coachingblad","ABCD"),("Funnel för bokcoaching",""),("Guidade turer","")]
 VANTAR=[("Häxhattsloggan","Sjöhäxan / Communications"),("Badgen med oljekannan","och juli-skisserna: Kronflamman, Spiran, Förlagssigillet"),("Ikonskisser för hand","bläckfisken i rörelse, sjöhäxan som drar på munnen")]
+IMPRINTS=[
+ ("forlagsbyran","Förlagsbyrån","#94A78E","Salvia · Mystery","Pågår","Utgivning och tjänster kring böcker.",
+  [("Inhouse","Den egna utgivningen.",["Sotare!","Stockholms Erotiska Själ","Fler titlar"]),
+   ("Tjänster","Bokcoaching och spökskrivning, med antagning.",["Bokcoaching (bläckfisken, åtta armar)","Spökskrivare: Du berättar, jag skriver"])],
+  ["Bokinlaga (prosa)","Fotobok","Omslag: fram, rygg, bak","PR-film","Lektionsmaterial","Coachingblad (ABCD)","Funnel för bokcoaching","Antagningskort"]),
+ ("mystical-travels","Mystical Travels","#5E86A0","Stålblå · förslag","Planerad","Det esoteriska skrivandet och Stockholms mystik.",
+  [("Skrivande","Esoteriska texter.",["Substack-poster"]),("Lekar","Kort att hålla i handen.",["Tarotlekar","Kortlekar över Stockholm"]),("Upplevelser","",["Guidade turer"])],
+  ["Substack-post och omslagsbild","Kortlek: format, baksida, mönster","Tarotkort","Vykort","Reel- och inläggskort","Guidade turer"]),
+ ("healing","Healing","#8FBFD0","Isblå · Loves","Senare","Massage och läkning. Vi fokuserar på den sist.",
+  [("Behandlingar","",["Massage"])],
+  ["Bokningssida","Prislista","Presentkort"]),
+]
 cards = [
  ("guide","guide","Varumärkesguide","Färger, loggor, typografi, röst och ton, och regler för hur allt används.","9 färger · 3 faser · 3 typsnitt","Blue Flame, de tre faserna, mönsterprincipen och öppna frågor."),
  ("karaktarer","char","Karaktärer","Bläckfisken och Sjöhäxan: märke, lägen, uttryck och delar för dockanimation.","1 karaktär · 3 lägen","Ny figur där Sjöhäxan och bläckfisken slås ihop är på skissbordet. Janna skannar in delarna."),
@@ -57,7 +69,17 @@ def card(id,k,t,d,meta,note):
 def iframe(c,h): return f'<iframe src="components/{c}/preview.html" style="height:{h}px" title="{c}" loading="lazy"></iframe>'
 
 sections = {}
-sections["dashboard"] = f'''<h1>Arbetsyta</h1><p class="lead">Sjöhäxan och Förlagsbyrån · utkast v1. Grunden för allt eget skapande: färdiga mallar så att det bara blir att göra.</p><div class="cards">{"".join(card(*c) for c in cards)}</div>
+def imp_card(id,name,col,acc,st,desc,groups,mallar):
+    return f'<a class="imp" href="#{id}" style="--acc:{col}"><span class="impbar"></span><h3>{name}</h3><p>{desc}</p><span class="order">{acc} · {st}</span></a>'
+arkitektur = f'''<div class="ark"><div class="arktop"><span class="order">PARAPLY</span><strong>Sjöhäxan Communications</strong></div><div class="imps">{"".join(imp_card(*i) for i in IMPRINTS)}</div></div>'''
+for id,name,col,acc,st,desc,groups,mallar in IMPRINTS:
+    gh="".join(f'<div class="impgrp"><h3>{g}</h3>{f"<p>{d}</p>" if d else ""}<ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for g,d,xs in groups)
+    sections[id]=f'''<div style="--acc:{col}"><p class="order">SJÖHÄXAN COMMUNICATIONS · IMPRINT</p><h1 class="imph1">{name}</h1><p class="lead">{desc}</p>
+<div class="accent"><span></span><div><strong>Accentfärg: {acc}</strong><p>Samma ryggrad som resten av Sjöhäxan: typografi, marginaler och avsändare. Accenten skiljer imprinten åt.</p></div></div>
+<h2>Innehåll</h2><div class="impgrps">{gh}</div>
+<h2>Mallar</h2><table class="mini">{"".join(f'<tr><td>{m}</td><td><span class="badge plan">Planerad</span></td></tr>' for m in mallar)}</table></div>'''
+
+sections["dashboard"] = f'''<h1>Arbetsyta</h1><p class="lead">Sjöhäxan Communications · utkast v1. Grunden för allt eget skapande: färdiga mallar så att det bara blir att göra.</p><h2>Arkitektur</h2>{arkitektur}<h2>Brand studion</h2><div class="cards">{"".join(card(*c) for c in cards)}</div>
 <div class="panels"><div class="panel"><h3>Nästa steg</h3><ul class="check">{"".join(f"<li>{x}</li>" for x in NASTA)}</ul></div><div class="panel"><h3>Öppna frågor</h3><ul class="check q">{"".join(f"<li>{q}</li>" for q in FRAGOR)}</ul></div></div>'''
 sections["guide"] = f'''<h1>Varumärkesguide</h1><div class="text">{intro}</div>
 <h2>Färger</h2><div class="farger">{"".join(f'<div class="farg"><span style="background:var(--{c})"></span><strong>{d}</strong><code>--{c} · {hexes.get(c,"")}</code></div>' for c,d in colors)}</div>
@@ -86,6 +108,7 @@ files = [("Loggor",[(f"assets/Logos/{n}.svg",n) for n in logos]),("Ikoner",[(f"a
 sections["nedladdningar"] = '<h1>Nedladdningar</h1><p class="lead">Allt är utkast tills det märks Godkänd.</p>'+"".join(f'<h2>{g}</h2><ul class="files">'+"".join(f'<li><a href="{p}" download>{ic("down","ic sm")}{n}</a></li>' for p,n in fs)+'</ul>' for g,fs in files)
 
 navhtml = "".join(f'<a href="#{id}" data-s="{id}">{ic(k)}<span>{t}</span>{"<i></i>" if s=="pagar" else ""}</a>' for id,k,t,s in nav)
+navhtml += '<p class="navrub">IMPRINTS</p>' + "".join(f'<a href="#{i[0]}" data-s="{i[0]}"><span class="dot" style="background:{i[2]}"></span><span>{i[1]}</span></a>' for i in IMPRINTS)
 navhtml = navhtml.replace('</a><a href="#guide"','</a><p class="navrub">SEKTIONER</p><a href="#guide"',1)
 body = "".join(f'<section id="s-{k}" hidden>{v}</section>' for k,v in sections.items())
 
@@ -95,7 +118,7 @@ page = f'''<!doctype html><html lang="sv"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="studio.css">
 </head><body>
-<aside><a class="brand" href="#dashboard"><img src="assets/Logos/mark-glaciar.svg" alt=""><span><b>Sjöhäxan</b><em>Brand Studio</em></span></a>
+<aside><a class="brand" href="#dashboard"><img src="assets/Logos/mark-glaciar.svg" alt=""><span><b>Sjöhäxan</b><em>Communications</em></span></a>
 <nav>{navhtml}</nav>
 <div class="proto"><strong>Utkast v1</strong><p>Öppen länk, dold för sökmotorer. Inloggning och roller kan läggas till senare.</p></div></aside>
 <button class="meny" aria-label="Meny" onclick="document.body.classList.toggle('open')">{ic("dash")}</button>

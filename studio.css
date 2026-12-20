@@ -96,3 +96,24 @@ a:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 .check li{padding:8px 0 8px 28px;border-bottom:1px solid var(--linje);position:relative;color:var(--text-dampad)}
 .check li:before{content:"";position:absolute;left:0;top:14px;width:12px;height:12px;border:1px solid var(--salvia)}
 .check.q li:before{border-radius:50%;border-color:var(--irrbloss)}
+nav .dot{width:12px;height:12px;flex:none;margin:0 5px}
+.ark{border:1px solid var(--linje);padding:var(--steg-4);background:var(--grund-hojd)}
+.arktop{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:var(--steg-4);border-bottom:1px solid var(--linje);margin-bottom:var(--steg-4)}
+.arktop strong{font-family:var(--font-display);font-weight:500;font-size:30px}
+.imps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--steg-3)}
+.imp{display:flex;flex-direction:column;gap:var(--steg-2);padding:var(--steg-4);background:var(--grund);border:1px solid var(--linje);text-decoration:none}
+.imp:hover{border-color:var(--acc)}
+.impbar{height:6px;background:var(--acc);width:48px}
+.imp h3{font-family:var(--font-display);font-weight:500;font-size:26px;margin:0}
+.imp p{margin:0;color:var(--text-dampad);flex:1;font-size:15px}
+.imph1{border-left:6px solid var(--acc);padding-left:var(--steg-3)}
+.accent{display:flex;gap:var(--steg-4);align-items:center;background:var(--grund-hojd);border:1px solid var(--linje);padding:var(--steg-4);max-width:780px}
+.accent span{width:72px;height:72px;background:var(--acc);flex:none}
+.accent p{margin:4px 0 0;color:var(--text-dampad);font-size:15px}
+.impgrps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--steg-3);max-width:1000px}
+.impgrp{background:var(--grund-hojd);border:1px solid var(--linje);border-top:3px solid var(--acc);padding:var(--steg-4)}
+.impgrp h3{font-family:var(--font-display);font-weight:500;font-size:22px;margin:0 0 var(--steg-2)}
+.impgrp p{margin:0 0 var(--steg-2);color:var(--text-dampad);font-size:15px}
+.impgrp ul{margin:0;padding-left:18px}
+.order{text-transform:uppercase}
+nav a.on .dot{outline:1px solid var(--blacket)}
