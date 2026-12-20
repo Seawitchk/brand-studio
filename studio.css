@@ -143,3 +143,12 @@ nav a.sub.on{color:var(--blacket)}
 .crumb{color:inherit;text-decoration:none}
 .tomt{font-family:var(--font-order);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dampad);border:1px dashed var(--linje);padding:8px 12px;display:inline-block}
 .impgrp .tomt{font-size:11px;margin:0}
+.layouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:var(--steg-4);max-width:1100px}
+.lay{margin:0;display:grid;grid-template-columns:150px 1fr;gap:var(--steg-4);background:var(--grund-hojd);border:1px solid var(--linje);padding:var(--steg-4);align-items:start}
+.lay img{width:100%;display:block}
+.lay h3{font-family:var(--font-display);font-weight:500;font-size:22px;margin:0 0 var(--steg-2)}
+.lay .mini{font-size:13px}
+.lay .mini th{width:84px;padding-left:0}
+.lay .mini td{text-align:left!important}
+.lay .dl{display:inline-block;margin-top:var(--steg-3)}
+@media (max-width:860px){.layouts{grid-template-columns:1fr}.lay{grid-template-columns:110px 1fr}}

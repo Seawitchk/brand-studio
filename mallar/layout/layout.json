@@ -1,0 +1,133 @@
+[
+ {
+  "id": "a4-omslag",
+  "namn": "A4 omslag",
+  "fmt": "210 × 297 mm",
+  "W": 210,
+  "H": 297,
+  "unit": "mm",
+  "m": {
+   "top": 20,
+   "bottom": 20,
+   "inner": 15,
+   "outer": 15
+  },
+  "cols": 12,
+  "gut": 0,
+  "rows": 6,
+  "logo": 30
+ },
+ {
+  "id": "a4-inlaga",
+  "namn": "A4 inlaga, uppslag",
+  "fmt": "2 × 210 × 297 mm",
+  "W": 210,
+  "H": 297,
+  "unit": "mm",
+  "m": {
+   "top": 20,
+   "bottom": 20,
+   "inner": 20,
+   "outer": 15
+  },
+  "cols": 6,
+  "gut": 4.5,
+  "rows": 6,
+  "logo": 0,
+  "spread": true
+ },
+ {
+  "id": "a5-flygblad",
+  "namn": "A5 flygblad, stående",
+  "fmt": "148 × 210 mm",
+  "W": 148,
+  "H": 210,
+  "unit": "mm",
+  "m": {
+   "top": 14,
+   "bottom": 14,
+   "inner": 10.5,
+   "outer": 10.5
+  },
+  "cols": 6,
+  "gut": 3,
+  "rows": 6,
+  "logo": 25
+ },
+ {
+  "id": "a3-affisch",
+  "namn": "A3 affisch, stående",
+  "fmt": "297 × 420 mm",
+  "W": 297,
+  "H": 420,
+  "unit": "mm",
+  "m": {
+   "top": 28,
+   "bottom": 28,
+   "inner": 21,
+   "outer": 21
+  },
+  "cols": 6,
+  "gut": 6,
+  "rows": 6,
+  "logo": 42
+ },
+ {
+  "id": "a4-liggande",
+  "namn": "A4 anslag, liggande",
+  "fmt": "297 × 210 mm",
+  "W": 297,
+  "H": 210,
+  "unit": "mm",
+  "m": {
+   "top": 15,
+   "bottom": 15,
+   "inner": 21,
+   "outer": 21
+  },
+  "cols": 6,
+  "gut": 4.5,
+  "rows": 6,
+  "logo": 30
+ },
+ {
+  "id": "inlagg-4x5",
+  "namn": "Inlägg 4:5",
+  "fmt": "1080 × 1350 px",
+  "W": 1080,
+  "H": 1350,
+  "unit": "px",
+  "m": {
+   "top": 96,
+   "bottom": 96,
+   "inner": 77,
+   "outer": 77
+  },
+  "cols": 6,
+  "gut": 24,
+  "rows": 6,
+  "logo": 0
+ },
+ {
+  "id": "story-9x16",
+  "namn": "Story och reel 9:16",
+  "fmt": "1080 × 1920 px",
+  "W": 1080,
+  "H": 1920,
+  "unit": "px",
+  "m": {
+   "top": 250,
+   "bottom": 340,
+   "inner": 77,
+   "outer": 77
+  },
+  "cols": 6,
+  "gut": 24,
+  "rows": 6,
+  "logo": 0,
+  "safe": [
+   250,
+   340
+  ]
+ }
+]
